@@ -1,0 +1,111 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--bulletin-yellow);
+  background-image: url("/header.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.headerGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto 1fr auto;
+  gap: var(--gutter);
+  height: 100%;
+  padding: var(--margin);
+}
+
+.brandTitle {
+  grid-column: 1 / span 8;
+  grid-row: 1;
+  z-index: 1;
+  margin: 0;
+  align-self: start;
+  font-family: var(--font-primary);
+  font-size: clamp(2.75rem, 5.8vw, 83.891px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #000;
+  font-variation-settings: "wdth" 100;
+}
+
+.brandLine {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--periwinkle);
+}
+
+.tagline {
+  grid-column: 11 / -1;
+  grid-row: 1;
+  z-index: 1;
+  margin: 0;
+  align-self: start;
+  justify-self: start;
+  text-align: left;
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.4px;
+  color: #000;
+  font-variation-settings: "wdth" 100;
+  text-wrap: pretty;
+}
+
+.nav {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px;
+  justify-self: start;
+}
+
+.link,
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 10px;
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 0.9;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #000;
+  background: #fff;
+}
+
+.cta {
+  height: 38px;
+  color: #fff;
+  background: #000;
+}
+
+@media (max-width: 900px) {
+  .brandTitle {
+    grid-column: 1 / -1;
+  }
+
+  .tagline {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 16rem;
+  }
+}

@@ -1,0 +1,67 @@
+import Image from "next/image";
+import styles from "./BulletinImageHeader.module.css";
+
+/** Accent swatches shared across image card headers */
+export const bulletinAccentColors = {
+  yellow: "var(--bulletin-yellow)",
+  periwinkle: "var(--periwinkle)",
+  orange: "var(--orange)",
+  ice: "var(--bulletin-ice)",
+  neonGreen: "var(--neon-green)",
+} as const;
+
+export type BulletinAccentColor = keyof typeof bulletinAccentColors;
+
+type LeadingIcon = {
+  src: string;
+  width: number;
+  height: number;
+  alt?: string;
+};
+
+type BulletinImageHeaderProps = {
+  label: string;
+  year?: string;
+  accent: BulletinAccentColor;
+  yearItalic?: boolean;
+  icon?: LeadingIcon;
+};
+
+export function BulletinImageHeader({
+  label,
+  year = "2026",
+  accent,
+  yearItalic = false,
+  icon,
+}: BulletinImageHeaderProps) {
+  const accentBackground = bulletinAccentColors[accent];
+
+  return (
+    <header className={styles.row}>
+      <span className={styles.chip}>
+        {icon ? (
+          <Image
+            src={icon.src}
+            alt={icon.alt ?? ""}
+            width={icon.width}
+            height={icon.height}
+            className={styles.icon}
+          />
+        ) : (
+          <span
+            className={styles.dot}
+            style={{ background: accentBackground }}
+          />
+        )}
+        <span className={styles.mono}>{label}</span>
+      </span>
+      <span
+        className={[styles.year, yearItalic ? styles.yearItalic : ""]
+          .filter(Boolean)
+          .join(" ")}
+      >
+        {year}
+      </span>
+    </header>
+  );
+}

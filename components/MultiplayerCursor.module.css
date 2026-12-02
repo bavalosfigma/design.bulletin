@@ -1,0 +1,107 @@
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transform-origin: 0 0;
+  will-change: left, top, transform;
+}
+
+.pointerOnly {
+  width: 64px;
+  height: 64px;
+}
+
+.withLabel {
+  display: block;
+}
+
+.labelledLayout {
+  display: flex;
+  align-items: flex-start;
+}
+
+.pointer {
+  display: block;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+}
+
+.pointerShadow {
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.35));
+}
+
+.pointerFill[data-variant="blue"] {
+  fill: var(--multiplayer-blue);
+}
+
+.pointerFill[data-variant="green"] {
+  fill: var(--multiplayer-green);
+}
+
+.pointerFill[data-variant="red"] {
+  fill: var(--multiplayer-red);
+}
+
+.pointerFill[data-variant="purple"] {
+  fill: var(--multiplayer-purple);
+}
+
+.pointerFill[data-variant="pink"] {
+  fill: var(--multiplayer-pink);
+}
+
+.pointerFill[data-variant="gray"] {
+  fill: var(--multiplayer-gray);
+}
+
+.pointerFill[data-variant="yellow"] {
+  fill: var(--multiplayer-yellow);
+}
+
+.label {
+  flex-shrink: 0;
+  margin-top: 32px;
+  margin-left: -32px;
+  height: 36px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  font-family: var(--font-primary);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.label[data-variant="blue"] {
+  background: var(--multiplayer-blue);
+}
+
+.label[data-variant="green"] {
+  background: var(--multiplayer-green);
+}
+
+.label[data-variant="red"] {
+  background: var(--multiplayer-red);
+}
+
+.label[data-variant="purple"] {
+  background: var(--multiplayer-purple);
+}
+
+.label[data-variant="pink"] {
+  background: var(--multiplayer-pink);
+}
+
+.label[data-variant="gray"] {
+  background: var(--multiplayer-gray);
+}
+
+.label[data-variant="yellow"] {
+  background: var(--multiplayer-yellow);
+}

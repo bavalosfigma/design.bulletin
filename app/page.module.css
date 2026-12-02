@@ -1,0 +1,10 @@
+.surface {
+  position: relative;
+  z-index: 1;
+  margin-top: var(--header-height);
+  min-height: calc(100vh - var(--header-height));
+  background: #fff;
+  align-content: start;
+  padding-bottom: calc(var(--gutter) * 8);
+  overflow: visible;
+}

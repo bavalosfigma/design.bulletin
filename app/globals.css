@@ -1,6 +1,39 @@
+@font-face {
+  font-family: "Figma Sans VF";
+  src: url("/fonts/Figma-Sans-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figma Mono VF";
+  src: url("/fonts/Figma-Mono-VF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --margin: 12px;
   --gutter: 12px;
+  --header-height: 323px;
+  --font-primary: "Figma Sans VF", system-ui, sans-serif;
+  --font-mono: "Figma Mono VF", ui-monospace, monospace;
+  --light-gray: #e2e2e2;
+  --orange: #ff7237;
+  --periwinkle: #c4baff;
+  --neon-green: #67ff7f;
+  --bulletin-yellow: #fafd5d;
+  --bulletin-ice: #c7f8fb;
+  --hot-red: #ff3737;
+  --multiplayer-blue: #007be5;
+  --multiplayer-green: #14ae5c;
+  --multiplayer-red: #f24822;
+  --multiplayer-purple: #9747ff;
+  --multiplayer-pink: #ff24bd;
+  --multiplayer-gray: #667799;
+  --multiplayer-yellow: #ffcd29;
 }
 
 *,
@@ -17,8 +50,10 @@ body {
 }
 
 body {
-  background: #fff;
+  background: transparent;
   color: #000;
+  font-family: var(--font-primary);
+  font-variation-settings: "wdth" 100;
 }
 
 .grid-overlay {
