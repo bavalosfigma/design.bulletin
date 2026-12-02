@@ -1,0 +1,25 @@
+.root {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  height: 1em;
+  line-height: 1;
+  overflow: visible;
+}
+
+.letter {
+  cursor: default;
+}
+
+.primary {
+  font-family: var(--font-primary);
+  font-variation-settings: "wdth" 100;
+}
+
+.nail {
+  font-family: var(--font-nail);
+}
+
+.space {
+  white-space: pre;
+}

@@ -14,16 +14,27 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "ABC Connect Nail";
+  src: url("/fonts/ABCConnect-Nail-Trial.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --margin: 12px;
   --gutter: 12px;
-  --header-height: 323px;
+  --header-height: 400px;
   --font-primary: "Figma Sans VF", system-ui, sans-serif;
   --font-mono: "Figma Mono VF", ui-monospace, monospace;
+  --font-nail: "ABC Connect Nail", var(--font-primary);
   --light-gray: #e2e2e2;
   --orange: #ff7237;
   --periwinkle: #c4baff;
   --neon-green: #67ff7f;
+  --dark-green: #0a5c35;
+  --dot-pink: #e28cf8;
   --bulletin-yellow: #fafd5d;
   --bulletin-ice: #c7f8fb;
   --hot-red: #ff3737;
@@ -50,7 +61,7 @@ body {
 }
 
 body {
-  background: transparent;
+  background: #fff;
   color: #000;
   font-family: var(--font-primary);
   font-variation-settings: "wdth" 100;

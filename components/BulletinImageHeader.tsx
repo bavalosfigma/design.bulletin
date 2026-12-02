@@ -38,7 +38,7 @@ export function BulletinImageHeader({
 
   return (
     <header className={styles.row}>
-      <span className={styles.chip}>
+      <span className={styles.category}>
         {icon ? (
           <Image
             src={icon.src}

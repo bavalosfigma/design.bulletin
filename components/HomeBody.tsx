@@ -10,13 +10,6 @@ const caption =
 export function HomeBody() {
   return (
     <div className={styles.root}>
-      <div className={styles.recentMeta}>
-        <p className={styles.mono}>Recently added</p>
-        <p className={`${styles.mono} ${styles.recentMetaUpdated}`}>
-          Updated Dec 12, 2026
-        </p>
-      </div>
-
       <BulletinImageCard
         className={styles.makerWeek}
         label="Maker Week"
