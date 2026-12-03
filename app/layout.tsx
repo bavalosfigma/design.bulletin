@@ -7,7 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Design Bulletin",
+  title: "Figma Design Dept.",
   description: "Design canvas",
 };
 
