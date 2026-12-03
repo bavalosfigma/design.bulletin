@@ -8,7 +8,6 @@ import { Row5TeamDotsArt } from "@/components/Row5TeamDotsArt";
 import { Row8GreenDotsArt } from "@/components/Row8GreenDotsArt";
 import { PurpleDotsArt } from "@/components/PurpleDotsArt";
 import { GrayCanvasFooter } from "@/components/GrayCanvasFooter";
-import { MultiplayerCursor } from "@/components/MultiplayerCursor";
 import styles from "./HomeBody.module.css";
 
 const caption =
@@ -126,12 +125,6 @@ export function HomeBody() {
           </a>
         </h1>
         <p className={styles.sectionByline}>By Billy Sweeney</p>
-        <MultiplayerCursor
-          name="Billy"
-          variant="blue"
-          className={styles.sectionCursor}
-          animate={false}
-        />
       </section>
 
       <PurpleDotsArt className={styles.purpleArt} />
@@ -186,12 +179,6 @@ export function HomeBody() {
           </a>
         </h2>
         <p className={styles.sectionByline}>By Maria Chimishkyan</p>
-        <MultiplayerCursor
-          name="Maria"
-          variant="green"
-          className={styles.sectionCursor}
-          animate={false}
-        />
       </section>
 
       <BulletinImageCard
@@ -276,12 +263,6 @@ export function HomeBody() {
           </a>
         </h2>
         <p className={styles.sectionByline}>By Rogie King</p>
-        <MultiplayerCursor
-          name="Rogie"
-          variant="purple"
-          className={styles.sectionCursor}
-          animate={false}
-        />
       </section>
 
       <BulletinImageCard
@@ -334,12 +315,6 @@ export function HomeBody() {
           </a>
         </h2>
         <p className={styles.sectionByline}>By Rasmus Anderson</p>
-        <MultiplayerCursor
-          name="Rasmus"
-          variant="gray"
-          className={styles.sectionCursor}
-          animate={false}
-        />
       </section>
 
       <div className={styles.loadMoreBand}>
