@@ -1,6 +1,7 @@
 .surface {
   position: relative;
-  background: #fff;
+  z-index: 1;
+  background: transparent;
   align-content: start;
   padding-bottom: calc(var(--gutter) * 8);
   overflow: visible;

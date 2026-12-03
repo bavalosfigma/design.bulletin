@@ -1,0 +1,119 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-self: start;
+}
+
+.carouselViewport {
+  margin: 0;
+  line-height: 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #e6e6e6 25%, transparent 25%),
+    linear-gradient(-45deg, #e6e6e6 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e6e6e6 75%),
+    linear-gradient(-45deg, transparent 75%, #e6e6e6 75%);
+  background-size: 16px 16px;
+  background-position:
+    0 0,
+    0 8px,
+    8px -8px,
+    -8px 0;
+}
+
+.carouselViewport:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.carouselStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.carouselSlide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carouselSlideActive {
+  transform: translateX(0);
+}
+
+.carouselImage,
+.carouselVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carouselStageAnimating .carouselSlideOutgoing {
+    animation: bulletin-carousel-out 0.5s ease both;
+    z-index: 1;
+  }
+
+  .carouselStageAnimating .carouselSlideIncoming {
+    animation: bulletin-carousel-in 0.5s ease both;
+    z-index: 2;
+  }
+}
+
+@keyframes bulletin-carousel-out {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes bulletin-carousel-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+.carouselCounter {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0 4px 0 0;
+  background: var(--light-gray);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #000;
+}
+
+.card > .carouselCounter + * {
+  margin-top: 8px;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+  line-height: 1.3;
+  max-width: min(
+    100%,
+    calc((100cqw - 11 * var(--gutter)) / 12 * 2 + var(--gutter))
+  );
+}

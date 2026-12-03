@@ -7,7 +7,22 @@
   overflow: visible;
 }
 
+.rootInline {
+  display: inline;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  line-height: inherit;
+  overflow: visible;
+}
+
+.rootInline .letter {
+  cursor: inherit;
+}
+
 .letter {
+  display: inline;
   cursor: default;
 }
 

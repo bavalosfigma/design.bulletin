@@ -6,6 +6,10 @@ import styles from "./RandomNailText.module.css";
 type RandomNailTextProps = {
   text: string;
   className?: string;
+  /** Periodic letter swaps (header). Off = fixed random mix per letter. */
+  animate?: boolean;
+  /** Flow inside links and wrapping headlines. */
+  inline?: boolean;
 };
 
 type LetterFont = "primary" | "nail";
@@ -24,6 +28,11 @@ function randomVariant(): LetterFont {
   return Math.random() < 0.82 ? "primary" : "nail";
 }
 
+/** One pick per letter on load (article headlines). */
+function randomVariantEven(): LetterFont {
+  return Math.random() < 0.5 ? "primary" : "nail";
+}
+
 function toggleVariant(variant: LetterFont): LetterFont {
   return variant === "primary" ? "nail" : "primary";
 }
@@ -40,7 +49,12 @@ function NailLetter({
   const [variant, setVariant] = useState<LetterFont>("primary");
 
   useEffect(() => {
-    if (!animate || char === " ") {
+    if (char === " ") {
+      return;
+    }
+
+    if (!animate) {
+      setVariant(randomVariantEven());
       return;
     }
 
@@ -82,27 +96,42 @@ function NailLetter({
   );
 }
 
-export function RandomNailText({ text, className }: RandomNailTextProps) {
+export function RandomNailText({
+  text,
+  className,
+  animate: animateProp,
+  inline = false,
+}: RandomNailTextProps) {
   const id = useId();
-  const [animate, setAnimate] = useState(false);
+  const [motionAnimate, setMotionAnimate] = useState(false);
 
   useEffect(() => {
+    if (animateProp === false) {
+      return;
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setAnimate(!reduced.matches);
+    setMotionAnimate(!reduced.matches);
 
-    const onChange = () => setAnimate(!reduced.matches);
+    const onChange = () => setMotionAnimate(!reduced.matches);
     reduced.addEventListener("change", onChange);
     return () => reduced.removeEventListener("change", onChange);
-  }, []);
+  }, [animateProp]);
+
+  const letterAnimate =
+    animateProp === false ? false : animateProp === true ? true : motionAnimate;
 
   return (
-    <span className={[styles.root, className].filter(Boolean).join(" ")}>
+    <span
+      className={[inline ? styles.rootInline : styles.root, className]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {[...text].map((char, index) => (
         <NailLetter
           key={`${id}-${index}`}
           char={char}
           letterKey={`${id}-${index}-${char}`}
-          animate={animate}
+          animate={letterAnimate}
         />
       ))}
     </span>

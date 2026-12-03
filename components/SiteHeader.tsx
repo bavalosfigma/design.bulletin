@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OrangeDotsArt } from "@/components/OrangeDotsArt";
 import { RandomNailText } from "@/components/RandomNailText";
 import styles from "./SiteHeader.module.css";
 
@@ -16,8 +17,11 @@ export function SiteHeader() {
     <header className={styles.header}>
       <div className={styles.headerGrid}>
         <h1 className={styles.brandTitle}>
-          <RandomNailText text="Figma" />
-          <RandomNailText text="Design Dept" />
+          <span className={styles.brandFirstLine}>
+            <OrangeDotsArt className={styles.brandMark} />
+            <RandomNailText text="Figma" />
+          </span>
+          <RandomNailText text="Design Dept" className={styles.brandSubline} />
         </h1>
 
         <div className={styles.blurbColumn}>

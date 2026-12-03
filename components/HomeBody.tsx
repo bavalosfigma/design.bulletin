@@ -1,5 +1,11 @@
+import Link from "next/link";
 import { BulletinImageCard } from "@/components/BulletinImageCard";
+import { BulletinImageCarousel } from "@/components/BulletinImageCarousel";
+import { RandomNailText } from "@/components/RandomNailText";
 import { GreenDotsArt } from "@/components/GreenDotsArt";
+import { HatColumnDotsArt } from "@/components/HatColumnDotsArt";
+import { Row5TeamDotsArt } from "@/components/Row5TeamDotsArt";
+import { Row8GreenDotsArt } from "@/components/Row8GreenDotsArt";
 import { PurpleDotsArt } from "@/components/PurpleDotsArt";
 import { MultiplayerCursor } from "@/components/MultiplayerCursor";
 import styles from "./HomeBody.module.css";
@@ -10,34 +16,69 @@ const caption =
 export function HomeBody() {
   return (
     <div className={styles.root}>
-      <BulletinImageCard
+      <BulletinImageCarousel
         className={styles.makerWeek}
         label="Maker Week"
         accent="neonGreen"
-        image={{
-          src: "/images/maker-week.png",
-          alt: "Maker Week playbook cover",
-          width: 886,
-          height: 1014,
-          className: styles.coverImage,
-        }}
+        uploadedBy="Taryn"
+        slides={[
+          {
+            src: "/images/maker-week.png",
+            alt: "Maker Week playbook cover",
+            width: 886,
+            height: 1014,
+          },
+          {
+            src: "/images/maker-week-carousel-3.jpg",
+            alt: "Handmade crochet heart keychain on lavender",
+            width: 768,
+            height: 1024,
+          },
+          {
+            src: "/images/maker-week-carousel-4.jpg",
+            alt: "Team celebrating Maker Week in the office",
+            width: 1024,
+            height: 576,
+          },
+        ]}
         caption={caption}
       />
 
       <GreenDotsArt className={styles.greenArt} />
 
-      <BulletinImageCard
+      <BulletinImageCarousel
         className={styles.configCard}
         label="Config"
         accent="periwinkle"
-        figureClassName={styles.configFigure}
-        image={{
-          src: "/images/config-photo.png",
-          alt: "Curved blue structure at Config",
-          width: 282,
-          height: 410,
-          className: styles.configPhoto,
-        }}
+        stageClassName={styles.configCarouselStage}
+        slides={[
+          {
+            src: "/images/config-photo.png",
+            alt: "Curved blue structure at Config",
+            width: 1100,
+            height: 1400,
+          },
+          {
+            src: "/images/config25-poster-wall.jpg",
+            alt: "Config poster wall installation in a gallery",
+            width: 804,
+            height: 1024,
+          },
+          {
+            src: "/images/config25-inflatables.jpg",
+            alt: "Colorful inflatable sculptures suspended indoors at Config",
+            width: 1024,
+            height: 1024,
+          },
+          {
+            media: "video",
+            src: "/videos/config25-maria-chimishkyan-8.mp4",
+            alt: "Behind-the-scenes animation of Config design and installation",
+            width: 1100,
+            height: 1400,
+            poster: "/images/config25-building-mural.jpg",
+          },
+        ]}
         caption={caption}
       />
 
@@ -45,7 +86,7 @@ export function HomeBody() {
         className={styles.offsiteCard}
         label="Team offsite"
         accent="orange"
-        yearItalic
+        lightbox
         icon={{
           src: "/images/team-offsite-icon.svg",
           width: 10,
@@ -66,17 +107,24 @@ export function HomeBody() {
         }
       />
 
-      <section className={styles.behindSection}>
-        <div className={styles.sectionLabel}>
+      <section className={styles.behindSection} data-section-block>
+        <div className={styles.sectionLabel} data-image-category>
           <span
             className={styles.sectionDot}
             style={{ background: "var(--orange)" }}
           />
           <span className={styles.sectionLabelText}>Behind the scenes</span>
         </div>
-        <h1 className={styles.displayTitle}>
-          Behind the double click rate
+        <h1 className={styles.displayTitleHeading}>
+          <a className={styles.displayTitle} data-section-link href="#">
+            <RandomNailText
+              text="Behind the double click rate"
+              animate={false}
+              inline
+            />
+          </a>
         </h1>
+        <p className={styles.sectionByline}>By Billy Sweeney</p>
         <MultiplayerCursor
           name="Billy"
           variant="blue"
@@ -117,17 +165,26 @@ export function HomeBody() {
         caption={caption}
       />
 
-      <section className={styles.walkthroughSection}>
-        <div className={styles.sectionLabel}>
+      <HatColumnDotsArt className={styles.hatColumnDots} />
+
+      <section className={styles.walkthroughSection} data-section-block>
+        <div className={styles.sectionLabel} data-image-category>
           <span
             className={styles.sectionDot}
             style={{ background: "var(--hot-red)" }}
           />
           <span className={styles.sectionLabelText}>Walkthrough</span>
         </div>
-        <h2 className={styles.displayTitle}>
-          How Config gets designed start to finish
+        <h2 className={styles.displayTitleHeading}>
+          <a className={styles.displayTitle} data-section-link href="#">
+            <RandomNailText
+              text="How Config gets designed start to finish"
+              animate={false}
+              inline
+            />
+          </a>
         </h2>
+        <p className={styles.sectionByline}>By Maria Chimishkyan</p>
         <MultiplayerCursor
           name="Maria"
           variant="green"
@@ -135,6 +192,162 @@ export function HomeBody() {
           animate={false}
         />
       </section>
+
+      <BulletinImageCard
+        className={styles.talkCard}
+        label="Talk"
+        accent="gold"
+        figureClassName={styles.config25Figure}
+        image={{
+          src: "/images/talk-stage.png",
+          alt: 'Speaker on stage below “What are we actually doing?”',
+          width: 3034,
+          height: 1680,
+          className: styles.talkPhoto,
+        }}
+        uploadedBy="Jake"
+        caption="Clarity at the front of a process makes agentic workflows successful, and design context can help you use AI with intentionality. In this talk we'll dive into how Figma's entire platform can be leveraged to work with agents efficiently."
+        action={{ href: "#", label: "View the talk" }}
+      />
+
+      <BulletinImageCard
+        className={styles.config25Installation}
+        label="Config"
+        accent="ice"
+        figureClassName={styles.config25Figure}
+        image={{
+          src: "/images/config25-installation.jpg",
+          alt: "Colorful modular panels installation at Config",
+          width: 1024,
+          height: 693,
+          className: styles.config25InstallationPhoto,
+        }}
+        caption={caption}
+      />
+
+      <BulletinImageCard
+        className={styles.config25PosterWall}
+        label="Config"
+        accent="orange"
+        figureClassName={styles.config25Figure}
+        image={{
+          src: "/images/config25-playbook-cover.jpg",
+          alt: "Posting Figma playbook art on a construction wall",
+          width: 1500,
+          height: 2000,
+          className: styles.config25PosterPhoto,
+        }}
+        caption={caption}
+      />
+
+      <Row5TeamDotsArt className={styles.row5TeamDots} />
+
+      <BulletinImageCard
+        className={styles.config25Sidewalk}
+        label="Config"
+        accent="yellow"
+        figureClassName={styles.config25Figure}
+        image={{
+          src: "/images/config25-sidewalk-selfie.png",
+          alt: "Team sidewalk selfie at Config",
+          width: 2000,
+          height: 1500,
+          className: styles.config25SidewalkPhoto,
+        }}
+        caption={caption}
+      />
+
+      <section className={styles.pluginsSection} data-section-block>
+        <div className={styles.sectionLabel} data-image-category>
+          <span
+            className={styles.sectionDot}
+            style={{ background: "var(--orange)" }}
+          />
+          <span className={styles.sectionLabelText}>Behind the scenes</span>
+        </div>
+        <h2 className={styles.displayTitleHeading}>
+          <a className={styles.displayTitle} data-section-link href="#">
+            <RandomNailText
+              text="Creating plugins and shaders"
+              animate={false}
+              inline
+            />
+          </a>
+        </h2>
+        <p className={styles.sectionByline}>By Rogie King</p>
+        <MultiplayerCursor
+          name="Rogie"
+          variant="purple"
+          className={styles.sectionCursor}
+          animate={false}
+        />
+      </section>
+
+      <BulletinImageCard
+        className={styles.config25Collage}
+        label="Config"
+        accent="periwinkle"
+        figureClassName={styles.config25Figure}
+        image={{
+          src: "/images/config25-collage.jpg",
+          alt: "Collage of playful Figma characters, doodles, and lettering",
+          width: 1080,
+          height: 1080,
+          className: styles.config25CollagePhoto,
+        }}
+        caption={caption}
+      />
+
+      <Row8GreenDotsArt className={styles.row8GreenDots} />
+
+      <BulletinImageCard
+        className={styles.config25TeamGroup}
+        label="Config"
+        accent="neonGreen"
+        figureClassName={styles.config25Figure}
+        image={{
+          src: "/images/config25-team-group.jpg",
+          alt: "Design team group photo in the office",
+          width: 4096,
+          height: 2731,
+          className: styles.config25TeamGroupPhoto,
+        }}
+        caption={caption}
+      />
+
+      <section className={styles.deepDiveSection} data-section-block>
+        <div className={styles.sectionLabel} data-image-category>
+          <span
+            className={styles.sectionDot}
+            style={{ background: "var(--periwinkle)" }}
+          />
+          <span className={styles.sectionLabelText}>Deep dive</span>
+        </div>
+        <h2 className={styles.displayTitleHeading}>
+          <a className={styles.displayTitle} data-section-link href="#">
+            <RandomNailText
+              text="The curious case of typography in Figma"
+              animate={false}
+              inline
+            />
+          </a>
+        </h2>
+        <p className={styles.sectionByline}>By Rasmus Anderson</p>
+        <MultiplayerCursor
+          name="Rasmus"
+          variant="gray"
+          className={styles.sectionCursor}
+          animate={false}
+        />
+      </section>
+
+      <div className={styles.loadMoreBand}>
+        <Link href="#" className={styles.loadMore}>
+          Load more
+        </Link>
+      </div>
+
+      <section className={styles.endSection} aria-label="More to come" />
     </div>
   );
 }

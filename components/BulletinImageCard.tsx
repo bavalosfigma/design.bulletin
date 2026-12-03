@@ -3,6 +3,8 @@ import {
   BulletinImageHeader,
   type BulletinAccentColor,
 } from "@/components/BulletinImageHeader";
+import { BulletinLightboxFigure } from "@/components/BulletinLightboxFigure";
+import { BulletinUploadCredit } from "@/components/BulletinUploadCredit";
 import styles from "./BulletinImageCard.module.css";
 
 type LeadingIcon = {
@@ -27,6 +29,9 @@ type BulletinImageCardProps = {
   };
   figureClassName?: string;
   caption: React.ReactNode;
+  uploadedBy?: string;
+  action?: { href: string; label: string };
+  lightbox?: boolean;
 };
 
 export function BulletinImageCard({
@@ -38,7 +43,20 @@ export function BulletinImageCard({
   image,
   figureClassName,
   caption,
+  uploadedBy,
+  action,
+  lightbox,
 }: BulletinImageCardProps) {
+  const imageNode = (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      className={image.className}
+    />
+  );
+
   return (
     <article
       className={[styles.card, className].filter(Boolean).join(" ")}
@@ -50,21 +68,31 @@ export function BulletinImageCard({
         yearItalic={yearItalic}
         icon={icon}
       />
-      <figure
-        className={[styles.imageFrame, figureClassName]
-          .filter(Boolean)
-          .join(" ")}
-        data-image-frame
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          className={image.className}
-        />
-      </figure>
+      {lightbox ? (
+        <BulletinLightboxFigure
+          label={label}
+          figureClassName={figureClassName}
+          image={image}
+        >
+          {imageNode}
+        </BulletinLightboxFigure>
+      ) : (
+        <figure
+          className={[styles.imageFrame, figureClassName]
+            .filter(Boolean)
+            .join(" ")}
+          data-image-frame
+        >
+          {imageNode}
+        </figure>
+      )}
       <p className={styles.caption}>{caption}</p>
+      <BulletinUploadCredit seed={image.src} name={uploadedBy} />
+      {action ? (
+        <a className={styles.cardAction} href={action.href}>
+          {action.label}
+        </a>
+      ) : null}
     </article>
   );
 }

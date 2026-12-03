@@ -8,6 +8,7 @@ export const bulletinAccentColors = {
   orange: "var(--orange)",
   ice: "var(--bulletin-ice)",
   neonGreen: "var(--neon-green)",
+  gold: "#b98e01",
 } as const;
 
 export type BulletinAccentColor = keyof typeof bulletinAccentColors;
@@ -38,7 +39,7 @@ export function BulletinImageHeader({
 
   return (
     <header className={styles.row}>
-      <span className={styles.category}>
+      <span className={styles.category} data-image-category>
         {icon ? (
           <Image
             src={icon.src}

@@ -1,0 +1,13 @@
+---
+description: 12-column canvas bands — one grid-row per editorial row; no nested gallery grids
+globs: components/HomeBody.{tsx,module.css}
+alwaysApply: false
+---
+
+# Canvas bands
+
+Read and follow the **canvas-bands** skill (`.cursor/skills/canvas-bands/SKILL.md`) when changing layout.
+
+- One **band** = one `grid-row` on `.root`; siblings use `grid-column` spans on the same 12-column grid.
+- Start a **new band** when the next item would overlap or the sequence breaks to a new line (do not nest a inner 12-col gallery wrapper).
+- After layout edits, run: `node .cursor/skills/canvas-bands/scripts/validate-bands.mjs`

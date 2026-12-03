@@ -1,4 +1,6 @@
 .root {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: var(--gutter);
@@ -8,11 +10,8 @@
   overflow: visible;
 }
 
-.root:has([data-bulletin-image-card]:hover)
-  [data-bulletin-image-card]:not(:hover)
-  [data-image-frame]
-  img {
-  opacity: 0;
+.root > * {
+  min-width: 0;
 }
 
 .makerWeek {
@@ -50,17 +49,8 @@
   grid-row: 1;
 }
 
-.configFigure {
-  width: 100%;
-  margin: 0;
-}
-
-.configPhoto {
-  width: 100%;
-  height: auto;
-  display: block;
-  aspect-ratio: 282 / 410;
-  object-fit: cover;
+.configCarouselStage {
+  aspect-ratio: 3 / 4;
 }
 
 .offsiteCard {
@@ -82,11 +72,14 @@
 
 .behindSection {
   position: relative;
-  grid-column: 1 / 7;
+  grid-column: 1 / -1;
   grid-row: 2;
   margin-top: 48px;
   padding-bottom: calc(var(--gutter) * 2);
   align-self: start;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
 }
 
 .sectionLabel {
@@ -94,6 +87,7 @@
   align-items: center;
   gap: 4px;
   background: var(--light-gray);
+  color: #000;
   margin-bottom: 4px;
 }
 
@@ -101,6 +95,7 @@
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+  border-radius: 50%;
 }
 
 .sectionLabelText {
@@ -112,18 +107,60 @@
   padding-right: 4px;
   opacity: 0.9;
   font-variation-settings: "wdth" 100;
+  color: inherit;
+}
+
+.displayTitleHeading {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: normal;
+  text-wrap: pretty;
+}
+
+.sectionByline {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+  font-weight: 400;
+  line-height: 1.2;
+  color: #000;
 }
 
 .displayTitle {
-  font-family: var(--font-primary);
-  font-size: clamp(2.25rem, 5.2vw, 83.891px);
+  display: inline;
+  max-width: 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-size: var(--font-size-brand);
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 0.08em;
-  font-variation-settings: "wdth" 100;
+  color: inherit;
+  text-decoration: none;
+  padding-bottom: 0.1em;
+  background-image: radial-gradient(
+    circle at center,
+    currentColor 0.065em,
+    transparent 0.066em
+  );
+  background-size: 0.34em 0.22em;
+  background-position: 0 calc(100% - 0.02em);
+  background-repeat: repeat-x;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .displayTitle:hover,
+  .displayTitle:focus-visible {
+    animation: displayTitleDotMarch 0.55s linear infinite;
+  }
+}
+
+@keyframes displayTitleDotMarch {
+  to {
+    background-position: 0.34em calc(100% - 0.02em);
+  }
 }
 
 .sectionCursor {
@@ -151,7 +188,7 @@
 }
 
 .figmaMerch {
-  grid-column: 7 / 11;
+  grid-column: 6 / 10;
   grid-row: 3;
   align-self: start;
 }
@@ -171,9 +208,29 @@
 }
 
 .configMerch {
-  grid-column: 11 / -1;
+  grid-column: 10 / 12;
   grid-row: 3;
   align-self: start;
+}
+
+.hatColumnDots {
+  grid-column: 12 / -1;
+  grid-row: 3;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  align-self: start;
+  justify-self: stretch;
+  overflow: visible;
+  color: #b98e01;
+}
+
+.hatColumnDots svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 .configMerchFigure {
@@ -195,10 +252,223 @@
 
 .walkthroughSection {
   position: relative;
-  grid-column: 5 / -1;
+  grid-column: 1 / -1;
   grid-row: 4;
   margin-top: 64px;
+  padding-bottom: calc(var(--gutter) * 2);
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+}
+
+.talkPhoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 3034 / 1680;
+  object-fit: cover;
+}
+
+.row5TeamDots {
+  grid-column: 1 / span 3;
+  grid-row: 6;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  align-self: start;
+  justify-self: stretch;
+  overflow: visible;
+  color: #5d4493;
+  z-index: 1;
+}
+
+.row5TeamDots svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Config sequences: each band = one `.root` grid-row (12-col line break). */
+.talkCard {
+  grid-column: 1 / span 3;
+  grid-row: 5;
+  align-self: start;
+}
+
+.config25Installation {
+  grid-column: 4 / span 2;
+  grid-row: 5;
+  align-self: start;
+}
+
+.config25PosterWall {
+  grid-column: 11 / span 2;
+  grid-row: 5;
+  align-self: start;
+}
+
+.config25Sidewalk {
+  grid-column: 5 / span 4;
+  grid-row: 6;
+  align-self: start;
+}
+
+.pluginsSection {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 7;
+  margin-top: 64px;
+  padding-bottom: calc(var(--gutter) * 2);
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+
+.config25Collage {
+  grid-column: 1 / span 4;
+  grid-row: 8;
+  align-self: start;
+}
+
+.row8GreenDots {
+  grid-column: 6 / span 2;
+  grid-row: 8;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  align-self: start;
+  justify-self: stretch;
+  overflow: visible;
+  color: var(--neon-green);
+}
+
+.row8GreenDots svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  vertical-align: top;
+}
+
+.config25TeamGroup {
+  grid-column: 8 / span 4;
+  grid-row: 8;
+  align-self: start;
+}
+
+.deepDiveSection {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 64px;
+  padding-bottom: calc(var(--gutter) * 2);
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.deepDiveSection .sectionLabel {
+  align-self: center;
+}
+
+.loadMoreBand {
+  grid-column: 1 / -1;
+  grid-row: 10;
+  display: flex;
+  justify-content: center;
+  align-self: start;
+  margin-top: calc(var(--gutter) * 2);
+}
+
+.endSection {
+  grid-column: 1 / -1;
+  grid-row: 11;
+  align-self: stretch;
+  width: calc(100% + 2 * var(--margin));
+  margin-inline: calc(-1 * var(--margin));
+  min-height: 800px;
+  margin-top: calc(var(--gutter) * 2);
   padding-bottom: 120px;
+  background: var(--light-gray);
+  box-sizing: border-box;
+}
+
+/* Matches SiteHeader .link */
+.loadMore {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 10px;
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 0.9;
+  letter-spacing: -0.4px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #000;
+  background: var(--light-gray);
+}
+
+.loadMore:hover,
+.loadMore:focus-visible {
+  background-color: var(--bulletin-yellow);
+  color: #000;
+}
+
+.config25Figure {
+  width: 100%;
+  margin: 0;
+}
+
+.config25InstallationPhoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1024 / 693;
+  object-fit: cover;
+}
+
+.config25PosterPhoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1500 / 2000;
+  object-fit: cover;
+}
+
+.config25SidewalkPhoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 2000 / 1500;
+  object-fit: cover;
+}
+
+.config25CollagePhoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 484 / 578;
+  object-fit: cover;
+}
+
+.config25TeamGroupPhoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 4096 / 2731;
+  object-fit: cover;
 }
 
 @media (max-width: 900px) {
@@ -207,10 +477,23 @@
   .offsiteCard,
   .figmaMerch,
   .configMerch,
+  .row5TeamDots,
+  .talkCard,
+  .config25Installation,
+  .config25PosterWall,
+  .config25Sidewalk,
+  .config25Collage,
+  .row8GreenDots,
+  .config25TeamGroup,
+  .hatColumnDots,
   .greenArt,
   .purpleArt,
   .behindSection,
-  .walkthroughSection {
+  .walkthroughSection,
+  .pluginsSection,
+  .deepDiveSection,
+  .loadMoreBand,
+  .endSection {
     grid-row: auto;
   }
 
@@ -218,20 +501,24 @@
   .configCard,
   .offsiteCard,
   .figmaMerch,
-  .configMerch {
+  .configMerch,
+  .talkCard,
+  .config25Installation,
+  .config25PosterWall,
+  .config25Sidewalk,
+  .config25Collage,
+  .config25TeamGroup {
     grid-column: 1 / -1;
   }
 
   .greenArt,
-  .purpleArt {
+  .purpleArt,
+  .hatColumnDots,
+  .row5TeamDots,
+  .row8GreenDots {
     grid-column: 1 / -1;
     justify-self: start;
     max-width: min(100%, 432px);
-  }
-
-  .behindSection,
-  .walkthroughSection {
-    grid-column: 1 / -1;
   }
 
   .figmaMerch {

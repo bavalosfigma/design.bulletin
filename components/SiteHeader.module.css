@@ -1,11 +1,15 @@
 .header {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: var(--header-height);
-  overflow: hidden;
-  background-color: #fff;
+  overflow: visible;
+  background: transparent;
 }
 
 .headerGrid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: auto 1fr;
@@ -18,16 +22,46 @@
   grid-column: 1 / span 8;
   grid-row: 1 / 3;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
   margin: 0;
   align-self: start;
   padding-top: 5px;
   font-family: var(--font-primary);
-  font-size: clamp(2.75rem, 5.8vw, 83.891px);
+  font-size: var(--font-size-brand);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
   color: #000;
   font-variation-settings: "wdth" 100;
+}
+
+.brandFirstLine {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0px;
+}
+
+.brandMark {
+  flex: none;
+  width: clamp(2.75rem, 5.5vw, 5.25rem);
+  overflow: visible;
+  color: var(--orange);
+}
+
+.brandMark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.brandSubline {
+  display: block;
+  align-self: flex-start;
 }
 
 .blurbColumn {
@@ -45,7 +79,7 @@
 .description {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--font-size-mono);
   font-weight: 400;
   line-height: 1.3;
   color: #000;
@@ -62,7 +96,7 @@
 .recentMetaUpdated {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--font-size-mono);
   font-weight: 400;
   line-height: 1.1;
   color: #000;
@@ -107,6 +141,33 @@
 .cta {
   color: #fff;
   background: #000;
+}
+
+.link:hover,
+.link:focus-visible {
+  background-color: var(--bulletin-yellow);
+  color: #000;
+}
+
+@keyframes nav-cta-flash {
+  0%,
+  49% {
+    background-color: #000;
+    color: #fff;
+  }
+
+  50%,
+  100% {
+    background-color: var(--light-gray);
+    color: #000;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta:hover,
+  .cta:focus-visible {
+    animation: nav-cta-flash 0.2s steps(1, end) infinite;
+  }
 }
 
 @media (max-width: 900px) {
