@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { BulletinImageCard } from "@/components/BulletinImageCard";
-import { BulletinImageCarousel } from "@/components/BulletinImageCarousel";
+import { BulletinHoverLightboxCard } from "@/components/BulletinHoverLightboxCard";
 import { RandomNailText } from "@/components/RandomNailText";
 import { GreenDotsArt } from "@/components/GreenDotsArt";
 import { HatColumnDotsArt } from "@/components/HatColumnDotsArt";
 import { Row5TeamDotsArt } from "@/components/Row5TeamDotsArt";
 import { Row8GreenDotsArt } from "@/components/Row8GreenDotsArt";
 import { PurpleDotsArt } from "@/components/PurpleDotsArt";
+import { GrayCanvasFooter } from "@/components/GrayCanvasFooter";
 import { MultiplayerCursor } from "@/components/MultiplayerCursor";
 import styles from "./HomeBody.module.css";
 
@@ -15,8 +16,8 @@ const caption =
 
 export function HomeBody() {
   return (
-    <div className={styles.root}>
-      <BulletinImageCarousel
+    <div className={styles.root} data-home-canvas>
+      <BulletinHoverLightboxCard
         className={styles.makerWeek}
         label="Maker Week"
         accent="neonGreen"
@@ -46,7 +47,7 @@ export function HomeBody() {
 
       <GreenDotsArt className={styles.greenArt} />
 
-      <BulletinImageCarousel
+      <BulletinHoverLightboxCard
         className={styles.configCard}
         label="Config"
         accent="periwinkle"
@@ -347,7 +348,7 @@ export function HomeBody() {
         </Link>
       </div>
 
-      <section className={styles.endSection} aria-label="More to come" />
+      <GrayCanvasFooter />
     </div>
   );
 }

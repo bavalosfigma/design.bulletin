@@ -1,0 +1,17 @@
+.mark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gutter) var(--margin);
+  pointer-events: none;
+}
+
+.art {
+  width: min(94%, 72rem);
+  height: auto;
+  max-height: 90%;
+  object-fit: contain;
+}

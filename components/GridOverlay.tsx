@@ -1,24 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-
-function isEditableTarget(target: EventTarget | null) {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName;
-  return (
-    tag === "INPUT" ||
-    tag === "TEXTAREA" ||
-    tag === "SELECT" ||
-    target.isContentEditable
-  );
-}
+import { useEffect } from "react";
+import { useBulletinPreferences } from "@/components/BulletinPreferences";
+import { isEditableTarget } from "@/lib/keyboard";
 
 export function GridOverlay() {
-  const [visible, setVisible] = useState(false);
-
-  const toggle = useCallback(() => {
-    setVisible((v) => !v);
-  }, []);
+  const { isGraphicOn, toggleGraphic } = useBulletinPreferences();
+  const visible = isGraphicOn("layoutGrid");
 
   useEffect(() => {
     document.documentElement.dataset.gridVisible = visible ? "true" : "false";
@@ -30,12 +18,12 @@ export function GridOverlay() {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       if (isEditableTarget(event.target)) return;
       event.preventDefault();
-      toggle();
+      toggleGraphic("layoutGrid");
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [toggle]);
+  }, [toggleGraphic]);
 
   return (
     <div className="grid-overlay" aria-hidden>

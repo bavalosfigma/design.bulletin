@@ -1,0 +1,79 @@
+.footGrid {
+  background-color: var(--light-gray);
+  background-image:
+    linear-gradient(
+      to right,
+      var(--bulletin-graph-ink) var(--bulletin-graph-line),
+      transparent var(--bulletin-graph-line)
+    ),
+    linear-gradient(
+      to bottom,
+      var(--bulletin-graph-ink) var(--bulletin-graph-line),
+      transparent var(--bulletin-graph-line)
+    );
+  background-size:
+    var(--bulletin-graph-cell) var(--bulletin-graph-cell),
+    var(--bulletin-graph-cell) var(--bulletin-graph-cell);
+}
+
+.footButterfly {
+  background: linear-gradient(#65a9cf, #9ac6df);
+  cursor: auto;
+}
+
+.footButterfly,
+.footButterfly * {
+  cursor: auto;
+}
+
+.modeCarousel {
+  position: absolute;
+  top: var(--gutter);
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  background: var(--light-gray);
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 0.9;
+  letter-spacing: -0.4px;
+  color: #000;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.modeCarousel:hover,
+.modeCarousel:focus-visible {
+  background: var(--bulletin-yellow);
+}
+
+.modeCarousel:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.modeCounter {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+  line-height: 1.1;
+}
+
+.modeCarouselButterfly {
+  background: rgb(255 255 255 / 0.88);
+  color: #294b50;
+}
+
+.modeCarouselButterfly:hover,
+.modeCarouselButterfly:focus-visible {
+  background: rgb(255 255 255 / 1);
+  color: #000;
+}

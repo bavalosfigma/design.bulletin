@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { BasePathFontFaces } from "@/components/BasePathFontFaces";
-import { DotCursor } from "@/components/DotCursor";
+import { BulletinClientShell } from "@/components/BulletinClientShell";
 import { DevAgentation } from "@/components/DevAgentation";
-import { GridOverlay } from "@/components/GridOverlay";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
@@ -18,11 +17,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BasePathFontFaces />
       </head>
       <body>
-        <DotCursor />
-        <GridOverlay />
-        <SiteHeader />
-        {children}
-        <DevAgentation />
+        <BulletinClientShell>
+          <SiteHeader />
+          {children}
+          <DevAgentation />
+        </BulletinClientShell>
       </body>
     </html>
   );

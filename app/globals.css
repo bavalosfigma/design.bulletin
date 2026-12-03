@@ -24,6 +24,10 @@
   --page-bg: #fff;
   --font-size-brand: clamp(2.75rem, 5.8vw, 83.891px);
   --font-size-mono: 11px;
+  /* Footer graph grid: 1px dark-gray strokes on light gray */
+  --bulletin-graph-cell: 30px;
+  --bulletin-graph-line: 1px;
+  --bulletin-graph-ink: #cecece;
 }
 
 *,
@@ -69,6 +73,25 @@ body {
 html[data-grid-visible="true"] .grid-overlay {
   visibility: visible;
   opacity: 1;
+}
+
+/* Focus dimming — toggled via Bulletin menu (imageHoverDim). */
+html[data-bulletin-focus-dim="true"]
+  [data-home-canvas]:has([data-image-frame]:hover)
+  > * {
+  opacity: 0.2;
+}
+
+html[data-bulletin-focus-dim="true"]
+  [data-home-canvas]:has([data-image-frame]:hover)
+  > *:has([data-image-frame]:hover) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-bulletin-focus-dim="true"] [data-home-canvas] > * {
+    transition: opacity 0.2s ease;
+  }
 }
 
 .grid-overlay__col {
