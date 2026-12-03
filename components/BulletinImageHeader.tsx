@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/withBasePath";
 import styles from "./BulletinImageHeader.module.css";
 
 /** Accent swatches shared across image card headers */
@@ -42,7 +43,7 @@ export function BulletinImageHeader({
       <span className={styles.category} data-image-category>
         {icon ? (
           <Image
-            src={icon.src}
+            src={withBasePath(icon.src)}
             alt={icon.alt ?? ""}
             width={icon.width}
             height={icon.height}

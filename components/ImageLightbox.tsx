@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { withBasePath } from "@/lib/withBasePath";
 import styles from "./ImageLightbox.module.css";
 
 type ImageLightboxProps = {
@@ -63,7 +64,7 @@ export function ImageLightbox({
       <div className={styles.panel}>
         <figure className={styles.figure}>
           <Image
-            src={image.src}
+            src={withBasePath(image.src)}
             alt={image.alt}
             width={image.width}
             height={image.height}

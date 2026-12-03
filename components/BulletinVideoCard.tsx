@@ -3,6 +3,7 @@ import {
   type BulletinAccentColor,
 } from "@/components/BulletinImageHeader";
 import { BulletinUploadCredit } from "@/components/BulletinUploadCredit";
+import { withBasePath } from "@/lib/withBasePath";
 import styles from "./BulletinImageCard.module.css";
 
 type BulletinVideoCardProps = {
@@ -55,9 +56,9 @@ export function BulletinVideoCard({
           loop
           playsInline
           preload="metadata"
-          poster={video.poster}
+          poster={video.poster ? withBasePath(video.poster) : undefined}
         >
-          <source src={video.src} type="video/mp4" />
+          <source src={withBasePath(video.src)} type="video/mp4" />
         </video>
       </figure>
       <p className={styles.caption}>{caption}</p>

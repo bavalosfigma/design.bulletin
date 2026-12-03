@@ -7,6 +7,7 @@ import {
   type BulletinAccentColor,
 } from "@/components/BulletinImageHeader";
 import { BulletinUploadCredit } from "@/components/BulletinUploadCredit";
+import { withBasePath } from "@/lib/withBasePath";
 import styles from "./BulletinImageCarousel.module.css";
 
 type CarouselSlide = {
@@ -44,17 +45,17 @@ function CarouselSlideMedia({
         loop
         playsInline
         preload="metadata"
-        poster={slide.poster}
+        poster={slide.poster ? withBasePath(slide.poster) : undefined}
         aria-label={slide.alt}
       >
-        <source src={slide.src} type="video/mp4" />
+        <source src={withBasePath(slide.src)} type="video/mp4" />
       </video>
     );
   }
 
   return (
     <Image
-      src={slide.src}
+      src={withBasePath(slide.src)}
       alt={slide.alt}
       width={slide.width}
       height={slide.height}

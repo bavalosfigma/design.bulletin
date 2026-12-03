@@ -5,6 +5,7 @@ import {
 } from "@/components/BulletinImageHeader";
 import { BulletinLightboxFigure } from "@/components/BulletinLightboxFigure";
 import { BulletinUploadCredit } from "@/components/BulletinUploadCredit";
+import { withBasePath } from "@/lib/withBasePath";
 import styles from "./BulletinImageCard.module.css";
 
 type LeadingIcon = {
@@ -49,7 +50,7 @@ export function BulletinImageCard({
 }: BulletinImageCardProps) {
   const imageNode = (
     <Image
-      src={image.src}
+      src={withBasePath(image.src)}
       alt={image.alt}
       width={image.width}
       height={image.height}

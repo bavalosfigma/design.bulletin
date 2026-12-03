@@ -3,14 +3,19 @@ import type { NextConfig } from "next";
 const isGitHubPages = process.env.GITHUB_PAGES === "true";
 const repositoryName = "design.bulletin";
 
+const basePath = isGitHubPages ? `/${repositoryName}` : "";
+
 const nextConfig: NextConfig = {
   output: "export",
-  ...(isGitHubPages
+  ...(basePath
     ? {
-        basePath: `/${repositoryName}`,
-        assetPrefix: `/${repositoryName}/`,
+        basePath,
+        assetPrefix: `${basePath}/`,
       }
     : {}),
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   images: {
     unoptimized: true,
   },
