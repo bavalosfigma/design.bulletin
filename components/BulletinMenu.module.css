@@ -11,7 +11,14 @@
 }
 
 .title {
-  margin: 0 0 8px;
+  margin: 12px 0 8px;
+}
+
+.title:first-child {
+  margin-top: 0;
+}
+
+.title {
   font-family: var(--font-mono);
   font-size: var(--font-size-mono);
   line-height: 1.3;

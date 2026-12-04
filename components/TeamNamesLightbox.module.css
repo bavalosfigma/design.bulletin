@@ -1,0 +1,56 @@
+.pageWithPlayer .listColumn {
+  grid-column: 1 / span 5;
+}
+
+.listColumn {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.list {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-mono);
+  font-weight: 400;
+  line-height: 1.45;
+  color: #000;
+}
+
+.list li {
+  overflow-wrap: break-word;
+}
+
+.nameButton {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nameButton:hover,
+.nameButton:focus-visible {
+  background: var(--bulletin-yellow);
+  outline: none;
+}
+
+.nameButtonActive {
+  background: var(--bulletin-yellow);
+}
+
+@media (max-width: 900px) {
+  .pageWithPlayer .listColumn {
+    grid-column: 1 / -1;
+  }
+}

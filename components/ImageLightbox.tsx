@@ -38,6 +38,7 @@ export function ImageLightbox({
       open={open}
       onClose={onClose}
       ariaLabel={`${label} — enlarged`}
+      clipViewport
     >
       <div className={styles.page}>
         <div className={styles.mediaColumn}>
@@ -52,8 +53,7 @@ export function ImageLightbox({
                 <Image
                   src={withBasePath(image.src)}
                   alt={image.alt}
-                  width={image.width}
-                  height={image.height}
+                  fill
                   className={styles.image}
                   sizes="(max-width: 900px) 100vw, 50vw"
                 />

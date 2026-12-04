@@ -13,6 +13,10 @@ type LightboxShellProps = {
   onClose: () => void;
   ariaLabel: string;
   onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
+  /** Gallery media: clip to viewport (no inner scroll; slide track stays masked). */
+  clipViewport?: boolean;
+  /** Solid white page. Default stays the translucent white lightbox wash. */
+  overlay?: "white";
   children: ReactNode;
 };
 
@@ -22,6 +26,8 @@ export function LightboxShell({
   onClose,
   ariaLabel,
   onKeyDown,
+  clipViewport = false,
+  overlay,
   children,
 }: LightboxShellProps) {
   const [mounted, setMounted] = useState(false);
@@ -29,7 +35,7 @@ export function LightboxShell({
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useScrollLock(open);
-  useDialogScrollbarGutter(open, scrollRef);
+  useDialogScrollbarGutter(open && !clipViewport, scrollRef);
 
   useEffect(() => {
     setMounted(true);
@@ -54,12 +60,21 @@ export function LightboxShell({
   return createPortal(
     <div
       className={styles.lightbox}
+      data-overlay={overlay}
       role="dialog"
       aria-modal="true"
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
     >
-      <div ref={scrollRef} className={styles.lightboxScroll}>
+      <div
+        ref={scrollRef}
+        className={[
+          styles.lightboxScroll,
+          clipViewport ? styles.lightboxScrollClip : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      >
         {children}
       </div>
       <LightboxCloseButton closeRef={closeRef} onClose={onClose} />

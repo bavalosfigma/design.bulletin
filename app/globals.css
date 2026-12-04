@@ -1,7 +1,9 @@
 :root {
   --margin: 16px;
   --gutter: 12px;
-  --header-height: 720px;
+  --header-height: 70vh;
+  --bulletin-grid-width: calc(100vw - 2 * var(--margin));
+  --header-logo-scale: 1.4;
   --font-primary: "Figma Sans VF", system-ui, sans-serif;
   --font-mono: "Figma Mono VF", ui-monospace, monospace;
   --font-nail: "ABC Connect Nail", var(--font-primary);
@@ -12,7 +14,11 @@
   --dark-green: #0a5c35;
   --dot-pink: #e28cf8;
   --bulletin-yellow: #fafd5d;
+  --bulletin-peach: #ffe8dc;
+  --bulletin-mint: #f3ffe3;
   --bulletin-ice: #c7f8fb;
+  --alumni-marquee-band-height: 38px;
+  --alumni-marquee-font-size: 26px;
   --hot-red: #ff3737;
   --multiplayer-blue: #007be5;
   --multiplayer-green: #14ae5c;

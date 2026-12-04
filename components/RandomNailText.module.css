@@ -17,18 +17,41 @@
   overflow: visible;
 }
 
-.rootInline .letter {
+.rootInline .letterSlot {
   cursor: inherit;
 }
 
-.letter {
-  display: inline;
+/* Per-letter grid: hidden primary + nail glyphs set the cell to max width. */
+.letterSlot {
+  display: inline-grid;
+  grid-template: 1fr / 1fr;
+  vertical-align: baseline;
   cursor: default;
 }
 
-.letterInteractive {
-  display: inline-block;
+.letterSlotInteractive {
   cursor: pointer;
+  pointer-events: auto;
+}
+
+.letterMeasure,
+.letterGlyph {
+  grid-area: 1 / 1;
+  justify-self: center;
+  align-self: baseline;
+}
+
+.letterMeasure {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.letterGlyph {
+  pointer-events: none;
+}
+
+.letterSlotInteractive .letterGlyph {
   pointer-events: auto;
 }
 
@@ -39,6 +62,13 @@
 
 .nail {
   font-family: var(--font-nail);
+}
+
+.word {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap;
+  vertical-align: baseline;
 }
 
 .space {

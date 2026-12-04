@@ -51,6 +51,35 @@ function toggleVariant(variant: LetterFont): LetterFont {
   return variant === "primary" ? "nail" : "primary";
 }
 
+type TextRun = { type: "word" | "space"; text: string };
+
+/** Keep ransom letters together; let the line break only between words. */
+function splitTextRuns(text: string): TextRun[] {
+  const runs: TextRun[] = [];
+  let index = 0;
+
+  while (index < text.length) {
+    if (text[index] === " ") {
+      let end = index;
+      while (end < text.length && text[end] === " ") {
+        end += 1;
+      }
+      runs.push({ type: "space", text: text.slice(index, end) });
+      index = end;
+      continue;
+    }
+
+    let end = index;
+    while (end < text.length && text[end] !== " ") {
+      end += 1;
+    }
+    runs.push({ type: "word", text: text.slice(index, end) });
+    index = end;
+  }
+
+  return runs;
+}
+
 function NailLetter({
   char,
   letterKey,
@@ -115,17 +144,20 @@ function NailLetter({
     return <span className={styles.space}> </span>;
   }
 
-  const letterClass = [
-    styles.letter,
-    interactive ? styles.letterInteractive : "",
-    variantClass[variant],
+  const slotClass = [
+    styles.letterSlot,
+    interactive ? styles.letterSlotInteractive : "",
   ]
+    .filter(Boolean)
+    .join(" ");
+
+  const glyphClass = [styles.letterGlyph, variantClass[variant]]
     .filter(Boolean)
     .join(" ");
 
   return (
     <span
-      className={letterClass}
+      className={slotClass}
       onMouseEnter={
         interactive
           ? () => {
@@ -143,7 +175,13 @@ function NailLetter({
           : undefined
       }
     >
-      {char}
+      <span className={[styles.letterMeasure, styles.primary].join(" ")} aria-hidden>
+        {char}
+      </span>
+      <span className={[styles.letterMeasure, styles.nail].join(" ")} aria-hidden>
+        {char}
+      </span>
+      <span className={glyphClass}>{char}</span>
     </span>
   );
 }
@@ -174,22 +212,42 @@ export function RandomNailText({
   const letterAnimate =
     animateProp === false ? false : animateProp === true ? true : motionAnimate;
 
+  let letterIndex = 0;
+
   return (
     <span
       className={[inline ? styles.rootInline : styles.root, className]
         .filter(Boolean)
         .join(" ")}
     >
-      {[...text].map((char, index) => (
-        <NailLetter
-          key={`${id}-${index}`}
-          char={char}
-          letterKey={`${id}-${index}-${char}`}
-          animate={letterAnimate}
-          swapPace={swapPace}
-          interactive={interactive}
-        />
-      ))}
+      {splitTextRuns(text).map((run, runIndex) => {
+        if (run.type === "space") {
+          return (
+            <span key={`${id}-space-${runIndex}`} className={styles.space}>
+              {run.text}
+            </span>
+          );
+        }
+
+        return (
+          <span key={`${id}-word-${runIndex}`} className={styles.word}>
+            {[...run.text].map((char) => {
+              const index = letterIndex;
+              letterIndex += 1;
+              return (
+                <NailLetter
+                  key={`${id}-${index}`}
+                  char={char}
+                  letterKey={`${id}-${index}-${char}`}
+                  animate={letterAnimate}
+                  swapPace={swapPace}
+                  interactive={interactive}
+                />
+              );
+            })}
+          </span>
+        );
+      })}
     </span>
   );
 }

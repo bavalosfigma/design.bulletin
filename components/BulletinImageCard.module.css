@@ -17,6 +17,12 @@
   margin-top: 0;
 }
 
+.patternFillFrame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: block;
+}
+
 .imageFrame {
   margin: 0;
   line-height: 0;

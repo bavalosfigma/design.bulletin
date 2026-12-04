@@ -1,29 +1,35 @@
 .note {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   gap: 12px;
   box-sizing: border-box;
-  width: min(100%, 400px);
-  aspect-ratio: 4 / 5;
-  padding: 0 28px 28px;
-  background: var(--bulletin-yellow);
-  text-align: center;
+  width: fit-content;
+  max-width: min(28rem, 100%);
+  margin-inline: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  text-align: left;
 }
 
-.flower {
+.mark {
+  display: block;
+  flex-shrink: 0;
   width: 120px;
   height: auto;
-  display: block;
-  margin-top: 24px;
-  /* 36px + 12px flex gap = 48px before body copy */
-  margin-bottom: 36px;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+  aspect-ratio: 1;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .note p {
   margin: 0;
-  width: 240px;
+  width: 100%;
   max-width: 100%;
   font-family: var(--font-mono);
   font-size: var(--font-size-mono);
@@ -35,7 +41,7 @@
 
 .noteButton {
   display: inline;
-  margin: 4px 0 0;
+  margin: 0;
   padding: 0;
   border: 0;
   font-family: var(--font-mono);
