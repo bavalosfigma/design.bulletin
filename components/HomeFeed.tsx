@@ -37,6 +37,7 @@ import {
 } from "@/lib/homeFeed";
 import { isInterstitialBlankColumn } from "@/lib/feedInterstitialGraphics";
 import { isFeedEntry, toFeedPost, type FeedPostView } from "@/lib/feedPostView";
+import { indexListGraphicsByAnchor } from "@/lib/feedInterstitialGraphics";
 import { packFeedBands } from "@/lib/packFeedBands";
 import { useBulletinPreferences } from "@/components/BulletinPreferences";
 import { useFeedDemoKeys } from "@/components/useFeedDemoKeys";
@@ -199,18 +200,28 @@ export function HomeFeed() {
     return entries;
   }, [items]);
 
+  const listGraphicsByAnchor = useMemo(
+    () => indexListGraphicsByAnchor(items),
+    [items],
+  );
+
   const posts = useMemo(() => {
     const views: FeedPostView[] = [];
-    for (const item of feedEntries) {
+    for (const item of items) {
+      if (!isFeedEntry(item)) continue;
       const post = toFeedPost(item, 0);
       if (post) views.push(post);
     }
     const total = views.length;
-    return views.map((post, index) => ({
-      ...post,
-      number: String(total - index).padStart(3, "0"),
-    }));
-  }, [feedEntries]);
+    return views.map((post, index) => {
+      const src = listGraphicsByAnchor.get(post.id);
+      return {
+        ...post,
+        number: String(total - index).padStart(3, "0"),
+        graphic: src ? { src } : undefined,
+      };
+    });
+  }, [items, listGraphicsByAnchor]);
 
   const visibleItems = feedView === "list" ? feedEntries : items;
 
@@ -248,7 +259,10 @@ export function HomeFeed() {
       if (kind === "image") {
         pinkSeqRef.current += 1;
         entry = enrichLiveFeedImage(
-          withColumnSpan(createLivePinkItem(pinkSeqRef.current), columnSpan),
+          createLivePinkItem(
+            pinkSeqRef.current,
+            columnSpan as 2 | 3,
+          ),
         );
         popLast = true;
       } else {

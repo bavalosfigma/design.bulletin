@@ -44,24 +44,10 @@ export type FeedPostView = {
         pattern: true;
         size: FeedImageSize;
       };
+  graphic?: {
+    src: string;
+  };
 };
-
-const LARGE_IMAGE_IDS = new Set([
-  "maker-week",
-  "config-card",
-  "talk-card",
-  "config25-installation",
-  "config25-sidewalk",
-  "config25-team-group",
-]);
-
-const SMALL_IMAGE_IDS = new Set([
-  "offsite-card",
-  "figma-merch",
-  "config-merch",
-  "config25-poster-wall",
-  "config25-collage",
-]);
 
 const ENTRY_DATES: Record<string, string> = {
   "maker-week": "10.24.2025",
@@ -109,10 +95,12 @@ export function isFeedEntry(
   );
 }
 
-function imageSize(id: string): FeedImageSize {
-  if (SMALL_IMAGE_IDS.has(id)) return "small";
-  if (LARGE_IMAGE_IDS.has(id)) return "large";
-  return "large";
+/** List thumbnails follow default canvas width: 2 columns → small, 3+ → large. */
+function listImageSizeForBandItem(
+  item: FeedImageItem | FeedHoverCarouselItem,
+): FeedImageSize {
+  if (item.imageSize) return item.imageSize;
+  return item.columnSpan <= 2 ? "small" : "large";
 }
 
 function slideImage(slide: BulletinSlide | undefined) {
@@ -155,10 +143,10 @@ export function toFeedPost(item: HomeFeedItem, index: number): FeedPostView | nu
 
   let image: FeedPostView["image"];
   let slides: BulletinSlide[] | undefined;
-  const size = imageSize(item.id);
+  const size = listImageSizeForBandItem(item);
 
-  if (item.kind === "image" && item.patternFill === true && item.imageSize) {
-    image = { pattern: true, size: item.imageSize };
+  if (item.kind === "image" && item.patternFill === true) {
+    image = { pattern: true, size };
   }
 
   if (item.kind === "image" && item.patternFill !== true) {
@@ -167,7 +155,7 @@ export function toFeedPost(item: HomeFeedItem, index: number): FeedPostView | nu
       alt: item.image.alt,
       width: item.image.width,
       height: item.image.height,
-      size: item.imageSize ?? size,
+      size,
     };
     slides = [
       {

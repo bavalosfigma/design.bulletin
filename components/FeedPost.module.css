@@ -92,6 +92,15 @@
   align-self: start;
 }
 
+.graphicCol1 {
+  grid-row: 2;
+  grid-column: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  align-self: start;
+}
+
 .imageLarge {
   grid-column: 11 / span 2;
 }

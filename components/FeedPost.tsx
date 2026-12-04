@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { ArticleLink } from "@/components/ArticleLink";
+import { FeedWebmGraphicArt } from "@/components/FeedWebmGraphicArt";
 import { MediaLightbox } from "@/components/MediaLightbox";
 import { withBasePath } from "@/lib/withBasePath";
 import type { FeedPostView } from "@/lib/feedPostView";
@@ -68,6 +69,12 @@ export function FeedPost({ post }: { post: FeedPostView }) {
           <span className={styles.value}>{post.date}</span>
         </p>
       </div>
+      {post.graphic ? (
+        <FeedWebmGraphicArt
+          src={post.graphic.src}
+          className={styles.graphicCol1}
+        />
+      ) : null}
       {post.image ? (
         <figure
           className={

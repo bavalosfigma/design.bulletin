@@ -125,28 +125,25 @@ const LIVE_IMAGE_TEMPLATE = {
 };
 
 /** Demo keys `2` / `3` — community image card with checkerboard fill (3:4), no photo. */
-function randomImageSize(): "large" | "small" | undefined {
-  const roll = Math.random();
-  if (roll < 1 / 3) return "small";
-  if (roll < 2 / 3) return "large";
-  return undefined;
-}
-
-export function createLivePinkItem(sequence: number): FeedImageItem {
+export function createLivePinkItem(
+  sequence: number,
+  columnSpan: 2 | 3,
+): FeedImageItem {
   return {
     ...LIVE_IMAGE_TEMPLATE,
     id: `${LIVE_IMAGE_ID}-${sequence}`,
-    imageSize: randomImageSize(),
+    columnSpan,
+    imageSize: columnSpan === 2 ? "small" : "large",
   };
 }
 
+/** Demo key `5` — article band with no list thumbnail. */
 export function createLiveArticleItem(sequence: number): FeedArticleItem {
   return {
     ...LIVE_ARTICLE_ITEM,
     id: `live-design-article-band-${sequence}`,
     articleId: getLiveGeneratedArticleId(sequence),
     columnSpan: ARTICLE_COLUMN_SPAN,
-    imageSize: randomImageSize(),
   };
 }
 

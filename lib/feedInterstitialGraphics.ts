@@ -1,5 +1,6 @@
 import {
   interstitialLayoutForIndex,
+  type FeedWebmPath,
 } from "@/lib/webmFeedGraphics";
 import type {
   FeedArtItem,
@@ -126,6 +127,55 @@ export function indexGraphicsByAnchor(
       map.set(item.id, graphic);
     }
     sinceGraphic = 0;
+  }
+
+  return map;
+}
+
+/** Alternate list WebM between the 3rd and 4th countable card in each graphic group. */
+function listGraphicUsesThirdEntry(groupIndex: number): boolean {
+  return groupIndex % 2 === 0;
+}
+
+/** Countable card id → WebM clip for list view (same loop as default tiles; on beat 3 or 4, not the row after). */
+export function indexListGraphicsByAnchor(
+  items: HomeFeedItem[],
+): Map<string, FeedWebmPath> {
+  const map = new Map<string, FeedWebmPath>();
+  let sinceGraphic = 0;
+  let groupIndex = 0;
+  let thirdItemId: string | null = null;
+
+  for (let i = 0; i < items.length; i += 1) {
+    const item = items[i];
+    if (isInterstitialGraphic(item)) {
+      sinceGraphic = 0;
+      thirdItemId = null;
+      continue;
+    }
+    if (isAutoFeedSpacer(item)) continue;
+    if (!countsTowardGraphicBeat(item)) continue;
+
+    sinceGraphic += 1;
+    if (sinceGraphic === SPACER_CYCLE_LENGTH) {
+      thirdItemId = item.id;
+    }
+
+    if (sinceGraphic < ENTRIES_PER_GRAPHIC) continue;
+
+    const graphic = items[i + 1];
+    const webmSrc =
+      graphic && isInterstitialGraphic(graphic) ? graphic.webmSrc : undefined;
+    if (webmSrc) {
+      const hostId = listGraphicUsesThirdEntry(groupIndex)
+        ? thirdItemId
+        : item.id;
+      if (hostId) map.set(hostId, webmSrc);
+    }
+
+    groupIndex += 1;
+    sinceGraphic = 0;
+    thirdItemId = null;
   }
 
   return map;

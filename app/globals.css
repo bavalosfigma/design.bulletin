@@ -135,13 +135,12 @@ html[data-bulletin-focus-dim="true"]
   }
 }
 
-/* Feed list hover dims every other canvas item. */
-[data-home-canvas]:has([data-feed-post]:hover) > *:not([data-feed-meta]) {
+/* Feed hover dims every other canvas item in list and default view. */
+[data-home-canvas]:has([data-feed-item]:hover) > *:not([data-feed-meta]) {
   opacity: 0.2;
 }
 
-[data-home-canvas]:has([data-feed-post]:hover)
-  > *:has([data-feed-post]:hover) {
+[data-home-canvas]:has([data-feed-item]:hover) > [data-feed-item]:hover {
   opacity: 1;
 }
 
