@@ -1,16 +1,16 @@
 /** Registry of experimental canvas graphics — add entries here to expose new menu toggles. */
 export const BULLETIN_GRAPHIC_TOGGLES = [
   {
-    id: "galleryDotTrail",
-    label: "Gallery dot trail",
-    description: "16px paint dots on the header and gallery",
-    default: false,
+    id: "grayCanvasDots",
+    label: "Footer dot trail",
+    description: "Color dots in the footer canvas",
+    default: true,
     shortcut: null,
   },
   {
-    id: "grayCanvasDots",
-    label: "Gray canvas dots",
-    description: "Large clipped dots in the footer grid",
+    id: "headerGrid",
+    label: "Header grid",
+    description: "12-column guides on the header",
     default: true,
     shortcut: null,
   },

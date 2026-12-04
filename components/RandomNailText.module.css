@@ -26,6 +26,12 @@
   cursor: default;
 }
 
+.letterInteractive {
+  display: inline-block;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
 .primary {
   font-family: var(--font-primary);
   font-variation-settings: "wdth" 100;

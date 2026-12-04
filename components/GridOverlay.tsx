@@ -26,7 +26,7 @@ export function GridOverlay() {
   }, [toggleGraphic]);
 
   return (
-    <div className="grid-overlay" aria-hidden>
+    <div className="grid-overlay bulletin-layout-grid" aria-hidden>
       {Array.from({ length: 12 }, (_, index) => (
         <div key={index} className="grid-overlay__col" />
       ))}

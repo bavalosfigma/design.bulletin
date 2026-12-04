@@ -36,8 +36,8 @@ function loadGraphics(): Record<GraphicToggleId, boolean> {
 
   try {
     const legacy = window.localStorage.getItem(LEGACY_GALLERY_DOT_KEY);
-    if (legacy === "true") state.galleryDotTrail = true;
-    if (legacy === "false") state.galleryDotTrail = false;
+    if (legacy === "true") state.grayCanvasDots = true;
+    if (legacy === "false") state.grayCanvasDots = false;
   } catch {
     /* ignore */
   }
