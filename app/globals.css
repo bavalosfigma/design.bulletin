@@ -135,6 +135,22 @@ html[data-bulletin-focus-dim="true"]
   }
 }
 
+/* Feed entry hover dims every other canvas item. */
+[data-home-canvas]:has([data-feed-post]:hover) > * {
+  opacity: 0.2;
+}
+
+[data-home-canvas]:has([data-feed-post]:hover)
+  > *:has([data-feed-post]:hover) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-home-canvas] > * {
+    transition: opacity 0.2s ease;
+  }
+}
+
 .grid-overlay__col {
   background: rgb(0 120 255 / 0.06);
   box-shadow: inset 0 0 0 1px rgb(0 120 255 / 0.14);

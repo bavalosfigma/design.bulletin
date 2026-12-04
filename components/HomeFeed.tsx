@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { BulletinHoverLightboxCard } from "@/components/BulletinHoverLightboxCard";
 import { BulletinImageCard } from "@/components/BulletinImageCard";
-import { FeedArticleBand } from "@/components/FeedArticleBand";
+import { FeedPost } from "@/components/FeedPost";
 import { FeedGridPlaceholder } from "@/components/FeedGridPlaceholder";
 import { FeedWebmGraphicArt } from "@/components/FeedWebmGraphicArt";
 import { GreenGraphicArt } from "@/components/GreenGraphicArt";
@@ -35,6 +35,7 @@ import {
   type HomeFeedItem,
 } from "@/lib/homeFeed";
 import { isInterstitialBlankColumn } from "@/lib/feedInterstitialGraphics";
+import { isFeedEntry, toFeedPost, type FeedPostView } from "@/lib/feedPostView";
 import { packFeedBands } from "@/lib/packFeedBands";
 import { useBulletinPreferences } from "@/components/BulletinPreferences";
 import { useFeedDemoKeys } from "@/components/useFeedDemoKeys";
@@ -156,13 +157,7 @@ function renderFeedItem(item: HomeFeedItem) {
         />
       );
     case "article":
-      return (
-        <FeedArticleBand
-          articleId={item.articleId}
-          align={item.align}
-          headingLevel={item.headingLevel}
-        />
-      );
+      return null;
     case "loadMore":
       return (
         <Link href="#" className={styles.loadMore}>
@@ -184,20 +179,45 @@ export function HomeFeed() {
     buildRandomizedEditorialFeed(INITIAL_FEED_ITEMS),
   );
 
+  const feedEntries = useMemo(() => {
+    const entries: HomeFeedItem[] = [];
+    for (const item of items) {
+      if (item.kind === "loadMore") {
+        entries.push(item);
+      } else if (isFeedEntry(item)) {
+        entries.push({ ...item, columnSpan: 12 });
+      }
+    }
+    return entries;
+  }, [items]);
+
+  const posts = useMemo(() => {
+    const views: FeedPostView[] = [];
+    for (const item of feedEntries) {
+      const post = toFeedPost(item, 0);
+      if (post) views.push(post);
+    }
+    const total = views.length;
+    return views.map((post, index) => ({
+      ...post,
+      number: String(total - index).padStart(3, "0"),
+    }));
+  }, [feedEntries]);
+
   const placements = useMemo(
-    () => packFeedBands(feedItemsForPacking(items)),
-    [items],
+    () => packFeedBands(feedItemsForPacking(feedEntries)),
+    [feedEntries],
   );
 
   const itemIds = useMemo(
     () => [
-      ...items.map((i) => i.id),
+      ...feedEntries.map((i) => i.id),
       ...(figmaFilesOn ? [FOOTER_IDS.figmaFiles] : []),
       FOOTER_IDS.feedStack,
       FOOTER_IDS.marquee,
       FOOTER_IDS.thankYou,
     ],
-    [items, figmaFilesOn],
+    [feedEntries, figmaFilesOn],
   );
 
   const { setRef, captureBeforeUpdate, markEntering } = useFlipOnLayout(itemIds);
@@ -267,17 +287,14 @@ export function HomeFeed() {
         />
         <span className={headerStyles.mono}>Updated 10.24.2025</span>
       </div>
-      {items.map((item) => {
+      {feedEntries.map((item) => {
         const placement = placements[item.id];
+        const post = posts.find((entry) => entry.id === item.id);
         return (
           <div
             key={item.id}
             ref={(el) => setRef(item.id, el)}
-            className={
-              item.kind === "article"
-                ? `${styles.feedItem} ${styles.feedItemArticle}`
-                : styles.feedItem
-            }
+            className={styles.feedItem}
             data-feed-item={item.id}
             style={
               placement
@@ -290,9 +307,9 @@ export function HomeFeed() {
           >
             {item.kind === "loadMore" ? (
               <div className={styles.loadMoreBand}>{renderFeedItem(item)}</div>
-            ) : (
-              renderFeedItem(item)
-            )}
+            ) : post ? (
+              <FeedPost post={post} />
+            ) : null}
           </div>
         );
       })}

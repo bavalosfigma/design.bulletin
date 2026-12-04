@@ -38,6 +38,7 @@ type FeedImageItemShared = FeedItemBase & {
   visualClass: string;
   label: string;
   accent: BulletinAccentColor;
+  imageSize?: "large" | "small";
   figureClassName?: string;
   caption?: string;
   uploadedBy?: string;
@@ -77,6 +78,7 @@ export type FeedArticleItem = FeedItemBase & {
   align: ArticleAlign;
   sectionClass: string;
   headingLevel: "h1" | "h2";
+  imageSize?: "large" | "small";
 };
 
 export type FeedLoadMoreItem = FeedItemBase & {
@@ -123,10 +125,18 @@ const LIVE_IMAGE_TEMPLATE = {
 };
 
 /** Demo keys `2` / `3` — community image card with checkerboard fill (3:4), no photo. */
+function randomImageSize(): "large" | "small" | undefined {
+  const roll = Math.random();
+  if (roll < 1 / 3) return "small";
+  if (roll < 2 / 3) return "large";
+  return undefined;
+}
+
 export function createLivePinkItem(sequence: number): FeedImageItem {
   return {
     ...LIVE_IMAGE_TEMPLATE,
     id: `${LIVE_IMAGE_ID}-${sequence}`,
+    imageSize: randomImageSize(),
   };
 }
 
@@ -136,6 +146,7 @@ export function createLiveArticleItem(sequence: number): FeedArticleItem {
     id: `live-design-article-band-${sequence}`,
     articleId: getLiveGeneratedArticleId(sequence),
     columnSpan: ARTICLE_COLUMN_SPAN,
+    imageSize: randomImageSize(),
   };
 }
 
