@@ -9,6 +9,9 @@ import { GoldGraphicArt } from "@/components/GoldGraphicArt";
 import { PurpleGraphicArt } from "@/components/PurpleGraphicArt";
 import { GreenNeonGraphicArt } from "@/components/GreenNeonGraphicArt";
 import { PurpleDotsArt } from "@/components/PurpleDotsArt";
+import { AlumniMarqueeProvider } from "@/components/AlumniMarqueeContext";
+import { AlumniThankYouBand } from "@/components/AlumniThankYouBand";
+import { FeedFooterStack } from "@/components/FeedFooterStack";
 import { GrayCanvasFooter } from "@/components/GrayCanvasFooter";
 import styles from "./HomeBody.module.css";
 
@@ -18,6 +21,7 @@ const caption =
 export function HomeBody() {
   return (
     <ArticleLightboxProvider>
+    <AlumniMarqueeProvider>
     <div className={styles.root} data-home-canvas>
       <BulletinHoverLightboxCard
         className={styles.makerWeek}
@@ -378,8 +382,13 @@ export function HomeBody() {
         </Link>
       </div>
 
-      <GrayCanvasFooter />
+      <AlumniThankYouBand />
+
+      <FeedFooterStack>
+        <GrayCanvasFooter />
+      </FeedFooterStack>
     </div>
+    </AlumniMarqueeProvider>
     </ArticleLightboxProvider>
   );
 }

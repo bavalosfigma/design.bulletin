@@ -5,6 +5,7 @@ import { ClippedSlideRail } from "@/components/ClippedSlideRail";
 import { LightboxShell } from "@/components/LightboxShell";
 import type { BulletinSlide } from "@/lib/bulletinSlide";
 import { useClippedSlideTransition } from "@/lib/useClippedSlideTransition";
+import { useLightboxSlidesReady } from "@/lib/useLightboxSlidesReady";
 import { withBasePath } from "@/lib/withBasePath";
 import styles from "./ImageLightbox.module.css";
 
@@ -62,20 +63,22 @@ export function MediaLightbox({
   );
   const { index, anim, requestTransition, onTrackTransitionEnd } =
     useClippedSlideTransition(resolvedInitial, open);
+  const slidesReady = useLightboxSlidesReady(open, slides);
 
   const goPrev = () => {
-    if (slideCount < 2) return;
+    if (!slidesReady || slideCount < 2) return;
     const to = (index - 1 + slideCount) % slideCount;
     requestTransition(to, -1);
   };
 
   const goNext = () => {
-    if (slideCount < 2) return;
+    if (!slidesReady || slideCount < 2) return;
     const to = (index + 1) % slideCount;
     requestTransition(to, 1);
   };
 
   const onDialogKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!slidesReady) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       goPrev();
@@ -86,7 +89,7 @@ export function MediaLightbox({
   };
 
   const onMediaStageClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    if (slideCount < 2) return;
+    if (!slidesReady || slideCount < 2) return;
     const target = event.target as HTMLElement;
     if (target.closest("video, button, a")) return;
     goNext();
@@ -107,13 +110,21 @@ export function MediaLightbox({
       <div className={styles.page}>
         <div className={styles.mediaColumn}>
           <div
-            className={
-              slideCount > 1
-                ? `${styles.mediaStage} ${styles.mediaStageAdvance}`
-                : styles.mediaStage
-            }
+            className={[
+              styles.mediaStage,
+              slideCount > 1 && slidesReady ? styles.mediaStageAdvance : "",
+              slideCount > 1 && !slidesReady ? styles.mediaStageBlocked : "",
+            ]
+              .filter(Boolean)
+              .join(" ")}
             onClick={onMediaStageClick}
+            aria-busy={!slidesReady}
           >
+            {!slidesReady ? (
+              <div className={styles.mediaLoading}>
+                <p className={styles.mediaLoadingLabel}>Loading</p>
+              </div>
+            ) : null}
             <div className={styles.carousel}>
               <ClippedSlideRail
                 anim={anim}
@@ -137,6 +148,7 @@ export function MediaLightbox({
                   type="button"
                   className={styles.nav}
                   onClick={goPrev}
+                  disabled={!slidesReady}
                   aria-label="Previous image"
                 >
                   Prev
@@ -145,6 +157,7 @@ export function MediaLightbox({
                   type="button"
                   className={styles.nav}
                   onClick={goNext}
+                  disabled={!slidesReady}
                   aria-label="Next image"
                 >
                   Next

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { LightboxShell } from "@/components/LightboxShell";
+import { useLightboxSlidesReady } from "@/lib/useLightboxSlidesReady";
 import { withBasePath } from "@/lib/withBasePath";
 import styles from "./ImageLightbox.module.css";
 
@@ -23,6 +24,15 @@ export function ImageLightbox({
   image,
   label,
 }: ImageLightboxProps) {
+  const slidesReady = useLightboxSlidesReady(open, [
+    {
+      src: image.src,
+      alt: image.alt,
+      width: image.width,
+      height: image.height,
+    },
+  ]);
+
   return (
     <LightboxShell
       open={open}
@@ -31,7 +41,12 @@ export function ImageLightbox({
     >
       <div className={styles.page}>
         <div className={styles.mediaColumn}>
-          <div className={styles.mediaStage}>
+          <div className={styles.mediaStage} aria-busy={!slidesReady}>
+            {!slidesReady ? (
+              <div className={styles.mediaLoading}>
+                <p className={styles.mediaLoadingLabel}>Loading</p>
+              </div>
+            ) : null}
             <div className={styles.carousel}>
               <figure className={styles.figure}>
                 <Image

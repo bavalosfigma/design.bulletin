@@ -6,7 +6,7 @@ export type GlassApplyButton = {
   dispose(): void;
 };
 
-/** Glass pill “Apply now” control (from butterflydemo glass-button.js). */
+/** Glass pill “Join the team” control (from butterflydemo glass-button.js). */
 export function createGlassApplyButton(
   scene: THREE.Scene,
   camera: THREE.PerspectiveCamera,
@@ -54,7 +54,7 @@ export function createGlassApplyButton(
   canvas.width = 1024;
   canvas.height = 256;
   const context = canvas.getContext("2d");
-  const text = "Apply now";
+  const text = "Join the team";
   let fontSize = 240;
   if (context) {
     let metrics = context.measureText(text);

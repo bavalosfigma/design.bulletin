@@ -1,9 +1,34 @@
+/* Figma grid button: 64px inset, pill ~883×247 proportion. */
 .applyLink {
-  display: block;
-  width: min(600px, calc(100% - 2 * var(--margin)));
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: stretch;
+  align-self: center;
+  width: auto;
+  margin-inline: 64px;
+  aspect-ratio: 883 / 247;
+  padding-inline: clamp(2rem, 9%, 5rem);
   line-height: 0;
   border-radius: 999px;
+  background: #000;
   text-decoration: none;
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .applyLink:focus-visible {
@@ -15,26 +40,25 @@
   display: block;
   width: 100%;
   height: auto;
-  max-width: none;
-  transform-origin: center;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  max-height: 100%;
+  object-fit: contain;
 }
 
 @media (hover: hover) {
-  .applyLink:hover .art,
-  .applyLink:focus-visible .art {
-    transform: scale(1.05);
+  .applyLink:hover,
+  .applyLink:focus-visible {
+    transform: scale(1.05) rotate(-2.5deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art {
+  .applyLink {
     transition: none;
   }
 
   @media (hover: hover) {
-    .applyLink:hover .art,
-    .applyLink:focus-visible .art {
+    .applyLink:hover,
+    .applyLink:focus-visible {
       transform: scale(1.02);
     }
   }

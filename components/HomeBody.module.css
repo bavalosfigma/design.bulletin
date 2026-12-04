@@ -340,14 +340,68 @@
   margin-top: calc(var(--gutter) * 2);
 }
 
+.thankYouBand {
+  grid-column: 1 / -1;
+  grid-row: 11;
+  display: flex;
+  justify-content: center;
+  align-self: start;
+  margin-top: 56px;
+  margin-bottom: 56px;
+  padding-inline: 24px;
+}
+
+.feedFooterStack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: 1 / -1;
+  grid-row: 12;
+  align-self: start;
+  width: calc(100% + 2 * var(--margin));
+  margin-inline: calc(-1 * var(--margin));
+}
+
+.alumniMarqueeDock {
+  flex: none;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  max-height: 0;
+  animation: alumni-dock-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes alumni-dock-grow {
+  to {
+    max-height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alumniMarqueeDock {
+    animation: none;
+    max-height: 54px;
+  }
+}
+
+.alumniMarqueeBand {
+  display: flex;
+  align-items: center;
+  height: 54px;
+  overflow: hidden;
+  background: var(--bulletin-ice);
+}
+
+.feedFooterStack:has(.alumniMarqueeDock) .endSection {
+  margin-top: 0;
+}
+
 .endSection {
   position: relative;
   overflow: hidden;
-  grid-column: 1 / -1;
-  grid-row: 11;
   align-self: stretch;
-  width: calc(100% + 2 * var(--margin));
-  margin-inline: calc(-1 * var(--margin));
+  width: 100%;
   margin-bottom: calc(-1 * var(--margin));
   min-height: 600px;
   margin-top: calc(var(--gutter) * 2);
@@ -447,6 +501,8 @@
   .pluginsSection,
   .deepDiveSection,
   .loadMoreBand,
+  .thankYouBand,
+  .feedFooterStack,
   .endSection {
     grid-row: auto;
   }

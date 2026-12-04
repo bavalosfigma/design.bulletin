@@ -3,7 +3,7 @@ import Link from "next/link";
 import { withBasePath } from "@/lib/withBasePath";
 import styles from "./GrayCanvasMark.module.css";
 
-/** Apply CTA centered on the gray grid footer (Figma node 882:48599). */
+/** Careers CTA on the gray grid footer (Figma Frame 2147282379). */
 export function GrayCanvasMark() {
   return (
     <Link
@@ -11,14 +11,16 @@ export function GrayCanvasMark() {
       className={styles.applyLink}
     >
       <Image
-        src={withBasePath("/images/apply-now-button.svg")}
-        alt="Apply now"
-        width={883}
-        height={247}
+        src={withBasePath("/images/join-the-team-script.svg")}
+        alt=""
+        width={757}
+        height={118}
         className={styles.art}
-        sizes="600px"
+        sizes="calc(100vw - 128px)"
         priority
+        aria-hidden
       />
+      <span className={styles.srOnly}>Join the team</span>
     </Link>
   );
 }

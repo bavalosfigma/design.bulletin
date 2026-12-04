@@ -50,25 +50,22 @@
   text-wrap: pretty;
 }
 
-.byline {
+/* Site header nav / .link */
+.byline,
+.lede {
   margin: 12px 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-mono);
+  font-family: var(--font-primary);
+  font-size: 20px;
   font-weight: 400;
-  line-height: 1.2;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
   text-align: left;
+  text-wrap: pretty;
 }
 
 .lede {
-  margin: calc(var(--gutter) * 2) 0 0;
-  font-family: var(--font-primary);
-  font-size: clamp(1.125rem, 2.5vw, 1.375rem);
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-variation-settings: "wdth" 100;
-  text-align: left;
-  text-wrap: pretty;
+  margin-top: calc(var(--gutter) * 2);
 }
 
 .body {
@@ -76,24 +73,30 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: calc(var(--gutter) * 1.5);
+  gap: 0;
   width: 100%;
   text-align: left;
 }
 
 .paragraph {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-mono);
+  margin: 0 0 1em;
+  font-family: var(--font-primary);
+  font-size: 20px;
   font-weight: 400;
+  font-variation-settings: "wdth" 100;
   line-height: 1.3;
+  letter-spacing: -0.4px;
   max-width: 58ch;
   text-align: left;
   text-wrap: pretty;
 }
 
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
 .figure {
-  margin: calc(var(--gutter) * 0.5) 0 0;
+  margin: calc(var(--gutter) * 1.5) 0;
   width: 100%;
   max-width: 100%;
   text-align: left;
@@ -111,12 +114,10 @@
 
 .figureSquare {
   aspect-ratio: 1;
-  max-width: min(100%, 420px);
 }
 
 .figureTall {
   aspect-ratio: 3 / 4;
-  max-width: min(100%, 360px);
 }
 
 .figureCaption {
@@ -127,4 +128,5 @@
   line-height: 1.3;
   max-width: 58ch;
   text-align: left;
+  text-wrap: pretty;
 }

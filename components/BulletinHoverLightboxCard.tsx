@@ -51,7 +51,7 @@ function SlideMedia({
   slide: BulletinSlide;
   priority?: boolean;
   className?: string;
-  onImageLoad?: () => void;
+  onImageLoad?: (event: React.SyntheticEvent<HTMLImageElement>) => void;
 }) {
   const mediaClass = [styles.slideMedia, className, slide.imageClassName]
     .filter(Boolean)

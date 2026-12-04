@@ -476,9 +476,9 @@ export function GrayCanvasButterflySky() {
         ref={applyLinkRef}
         href="https://www.figma.com/careers/#job-openings"
         className={styles.applyLink}
-        aria-label="Apply now"
+        aria-label="Join the team"
       >
-        <span className={styles.srOnly}>Apply now</span>
+        <span className={styles.srOnly}>Join the team</span>
       </a>
       <div
         ref={noticeRef}
