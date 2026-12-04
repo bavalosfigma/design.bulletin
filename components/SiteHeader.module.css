@@ -169,15 +169,23 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (min-width: 1240px) and (max-width: 1600px) {
   .brandTitle {
-    grid-column: 1 / -1;
+    grid-column: 2 / 12;
     grid-row: 1 / 3;
+    justify-self: stretch;
+    text-align: center;
+    --header-logo-font-size: clamp(
+      calc(3rem * var(--header-logo-scale)),
+      calc(11cqw * var(--header-logo-scale)),
+      calc(9rem * var(--header-logo-scale))
+    );
   }
+}
 
+@media (max-width: 900px) {
   .nav {
     grid-column: 1 / -1;
     justify-self: end;
   }
-
 }
