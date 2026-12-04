@@ -7,8 +7,8 @@ import styles from "./GrayCanvasFooter.module.css";
 import sectionStyles from "./HomeBody.module.css";
 
 const MODES = [
-  { id: "grid" as const, author: "Kat" },
   { id: "butterfly" as const, author: "Maria" },
+  { id: "grid" as const, author: "Kat" },
 ] as const;
 
 function footerCredit(author: string) {
@@ -43,9 +43,15 @@ export function GrayCanvasFooter() {
       className={`${sectionStyles.endSection} ${
         mode.id === "grid" ? styles.footGrid : styles.footButterfly
       }`}
-      {...(mode.id === "grid" ? { "data-gray-dot-canvas": true } : {})}
       aria-label={creditLabel}
     >
+      {mode.id === "grid" ? (
+        <div
+          className={styles.dotTrailLayer}
+          data-gray-dot-canvas
+          aria-hidden
+        />
+      ) : null}
       <div
         className={styles.modeControls}
         role="group"

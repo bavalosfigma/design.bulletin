@@ -12,7 +12,7 @@ import { GoldGraphicArt } from "@/components/GoldGraphicArt";
 import { PurpleGraphicArt } from "@/components/PurpleGraphicArt";
 import { GreenNeonGraphicArt } from "@/components/GreenNeonGraphicArt";
 import { PurpleDotsArt } from "@/components/PurpleDotsArt";
-import { AlumniMarqueeBand } from "@/components/AlumniMarqueeBand";
+import { AlumniNamesMarquee } from "@/components/AlumniNamesMarquee";
 import { AlumniThankYouBand } from "@/components/AlumniThankYouBand";
 import { FigmaFilesBand } from "@/components/FigmaFilesBand";
 import { useAlumniMarquee } from "@/components/AlumniMarqueeContext";
@@ -313,7 +313,7 @@ export function HomeFeed() {
         className={styles.feedItem}
         style={{ gridRow: feedStackRow, gridColumn: "1 / -1" }}
       >
-        <FeedFooterStack>
+        <FeedFooterStack creditsOpen={marqueeOpen}>
           <GrayCanvasFooter />
         </FeedFooterStack>
       </div>
@@ -321,12 +321,12 @@ export function HomeFeed() {
       {marqueeOpen ? (
         <div
           ref={(el) => setRef(FOOTER_IDS.marquee, el)}
-          className={`${styles.feedItem} ${styles.feedAlumniMarqueeSection} ${styles.feedAlumniMarqueeSectionOpen}`}
+          className={`${styles.feedItem} ${styles.feedAlumniMarqueeSection}`}
           style={{ gridRow: marqueeRow, gridColumn: "1 / -1" }}
           role="region"
           aria-label="Contributors"
         >
-          <AlumniMarqueeBand />
+          <AlumniNamesMarquee />
         </div>
       ) : null}
 

@@ -169,7 +169,17 @@ export function DotCursor() {
     syncFooterHost();
     const ro = new ResizeObserver(syncFooterHost);
     ro.observe(document.body);
-    return () => ro.disconnect();
+    const mo = new MutationObserver(syncFooterHost);
+    mo.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-gray-dot-canvas"],
+    });
+    return () => {
+      ro.disconnect();
+      mo.disconnect();
+    };
   }, [mounted]);
 
   if (!mounted || !active || !footerDots || !footerHost) return null;
