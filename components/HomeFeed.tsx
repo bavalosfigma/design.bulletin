@@ -5,6 +5,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { BulletinHoverLightboxCard } from "@/components/BulletinHoverLightboxCard";
 import { BulletinImageCard } from "@/components/BulletinImageCard";
 import { FeedArticleBand } from "@/components/FeedArticleBand";
+import { FeedCategoryFilters } from "@/components/FeedCategoryFilters";
 import { FeedPost } from "@/components/FeedPost";
 import { FeedGridPlaceholder } from "@/components/FeedGridPlaceholder";
 import { FeedWebmGraphicArt } from "@/components/FeedWebmGraphicArt";
@@ -35,9 +36,15 @@ import {
   type FeedArtVariant,
   type HomeFeedItem,
 } from "@/lib/homeFeed";
-import { isInterstitialBlankColumn } from "@/lib/feedInterstitialGraphics";
+import {
+  feedItemMatchesCategory,
+  type FeedCategoryId,
+} from "@/lib/feedCategories";
+import {
+  indexListGraphicsByAnchor,
+  isInterstitialBlankColumn,
+} from "@/lib/feedInterstitialGraphics";
 import { isFeedEntry, toFeedPost, type FeedPostView } from "@/lib/feedPostView";
-import { indexListGraphicsByAnchor } from "@/lib/feedInterstitialGraphics";
 import { packFeedBands } from "@/lib/packFeedBands";
 import { useBulletinPreferences } from "@/components/BulletinPreferences";
 import { useFeedDemoKeys } from "@/components/useFeedDemoKeys";
@@ -187,10 +194,20 @@ export function HomeFeed() {
     buildRandomizedEditorialFeed(INITIAL_FEED_ITEMS),
   );
   const [feedView, setFeedView] = useState<"default" | "list">("default");
+  const [feedCategory, setFeedCategory] = useState<FeedCategoryId>("all");
+
+  const filteredCanvasItems = useMemo(() => {
+    if (feedCategory === "all") return items;
+    return items.filter((item) => {
+      if (item.kind === "loadMore") return true;
+      if (isFeedEntry(item)) return feedItemMatchesCategory(item, feedCategory);
+      return false;
+    });
+  }, [items, feedCategory]);
 
   const feedEntries = useMemo(() => {
     const entries: HomeFeedItem[] = [];
-    for (const item of items) {
+    for (const item of filteredCanvasItems) {
       if (item.kind === "loadMore") {
         entries.push(item);
       } else if (isFeedEntry(item)) {
@@ -198,7 +215,7 @@ export function HomeFeed() {
       }
     }
     return entries;
-  }, [items]);
+  }, [filteredCanvasItems]);
 
   const listGraphicsByAnchor = useMemo(
     () => indexListGraphicsByAnchor(items),
@@ -209,6 +226,7 @@ export function HomeFeed() {
     const views: FeedPostView[] = [];
     for (const item of items) {
       if (!isFeedEntry(item)) continue;
+      if (!feedItemMatchesCategory(item, feedCategory)) continue;
       const post = toFeedPost(item, 0);
       if (post) views.push(post);
     }
@@ -221,9 +239,9 @@ export function HomeFeed() {
         graphic: src ? { src } : undefined,
       };
     });
-  }, [items, listGraphicsByAnchor]);
+  }, [items, listGraphicsByAnchor, feedCategory]);
 
-  const visibleItems = feedView === "list" ? feedEntries : items;
+  const visibleItems = feedView === "list" ? feedEntries : filteredCanvasItems;
 
   const placements = useMemo(
     () => packFeedBands(feedItemsForPacking(visibleItems)),
@@ -301,14 +319,7 @@ export function HomeFeed() {
     <>
       <div className={styles.root} data-home-canvas>
       <div className={styles.feedMetaBand} data-feed-meta>
-        <span className={headerStyles.category} data-image-category>
-          <span className={headerStyles.mono}>Recently added</span>
-        </span>
-        <span
-          className={headerStyles.dot}
-          style={{ background: "var(--orange)" }}
-          aria-hidden
-        />
+        <FeedCategoryFilters value={feedCategory} onChange={setFeedCategory} />
         <span className={headerStyles.mono}>Updated 10.24.2025</span>
         <span className={styles.feedViewToggle}>
           <button
