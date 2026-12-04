@@ -10,6 +10,8 @@ type RandomNailTextProps = {
   animate?: boolean;
   /** Flow inside links and wrapping headlines. */
   inline?: boolean;
+  /** Hover to swap a letter’s font. Off for static ransom mixes (e.g. article titles). */
+  interactive?: boolean;
 };
 
 type LetterFont = "primary" | "nail";
@@ -41,10 +43,12 @@ function NailLetter({
   char,
   letterKey,
   animate,
+  interactive,
 }: {
   char: string;
   letterKey: string;
   animate: boolean;
+  interactive: boolean;
 }) {
   const [variant, setVariant] = useState<LetterFont>("primary");
 
@@ -89,7 +93,11 @@ function NailLetter({
   return (
     <span
       className={[styles.letter, variantClass[variant]].join(" ")}
-      onMouseEnter={() => setVariant((current) => toggleVariant(current))}
+      onMouseEnter={
+        interactive
+          ? () => setVariant((current) => toggleVariant(current))
+          : undefined
+      }
     >
       {char}
     </span>
@@ -101,6 +109,7 @@ export function RandomNailText({
   className,
   animate: animateProp,
   inline = false,
+  interactive = true,
 }: RandomNailTextProps) {
   const id = useId();
   const [motionAnimate, setMotionAnimate] = useState(false);
@@ -132,6 +141,7 @@ export function RandomNailText({
           char={char}
           letterKey={`${id}-${index}-${char}`}
           animate={letterAnimate}
+          interactive={interactive}
         />
       ))}
     </span>

@@ -34,14 +34,6 @@
   align-self: start;
   justify-self: stretch;
   overflow: visible;
-  color: var(--dark-green);
-}
-
-.greenArt svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
 }
 
 .configCard {
@@ -58,16 +50,13 @@
   grid-row: 1;
 }
 
+.offsiteStage {
+  aspect-ratio: 221 / 315;
+}
+
 .offsiteFigure {
   width: 100%;
   margin: 0;
-}
-
-.offsitePhoto {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
 }
 
 .behindSection {
@@ -173,14 +162,6 @@
   justify-self: stretch;
   align-self: start;
   overflow: visible;
-  color: var(--dot-pink);
-}
-
-.purpleArt svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
 }
 
 .figmaMerch {
@@ -218,14 +199,6 @@
   height: auto;
   align-self: start;
   justify-self: stretch;
-  overflow: visible;
-  color: #b98e01;
-}
-
-.hatColumnDots svg {
-  display: block;
-  width: 100%;
-  height: auto;
   overflow: visible;
 }
 
@@ -276,15 +249,7 @@
   align-self: start;
   justify-self: stretch;
   overflow: visible;
-  color: #5d4493;
   z-index: 1;
-}
-
-.row5TeamDots svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
 }
 
 /* Config sequences: each band = one `.root` grid-row (12-col line break). */
@@ -340,15 +305,6 @@
   align-self: start;
   justify-self: stretch;
   overflow: visible;
-  color: var(--neon-green);
-}
-
-.row8GreenDots svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  vertical-align: top;
 }
 
 .config25TeamGroup {
@@ -392,6 +348,7 @@
   align-self: stretch;
   width: calc(100% + 2 * var(--margin));
   margin-inline: calc(-1 * var(--margin));
+  margin-bottom: calc(-1 * var(--margin));
   min-height: 600px;
   margin-top: calc(var(--gutter) * 2);
   padding-bottom: 0;

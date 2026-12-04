@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { BasePathFontFaces } from "@/components/BasePathFontFaces";
 import { BulletinClientShell } from "@/components/BulletinClientShell";
-import { DevAgentation } from "@/components/DevAgentation";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
@@ -12,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" data-design-dev-tools="hidden">
       <head>
         <BasePathFontFaces />
       </head>
@@ -20,7 +19,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BulletinClientShell>
           <SiteHeader />
           {children}
-          <DevAgentation />
         </BulletinClientShell>
       </body>
     </html>

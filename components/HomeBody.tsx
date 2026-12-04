@@ -1,11 +1,13 @@
 import Link from "next/link";
+import { ArticleLightboxProvider } from "@/components/ArticleLightboxProvider";
+import { ArticleLink } from "@/components/ArticleLink";
 import { BulletinImageCard } from "@/components/BulletinImageCard";
 import { BulletinHoverLightboxCard } from "@/components/BulletinHoverLightboxCard";
 import { RandomNailText } from "@/components/RandomNailText";
-import { GreenDotsArt } from "@/components/GreenDotsArt";
-import { HatColumnDotsArt } from "@/components/HatColumnDotsArt";
-import { Row5TeamDotsArt } from "@/components/Row5TeamDotsArt";
-import { Row8GreenDotsArt } from "@/components/Row8GreenDotsArt";
+import { GreenGraphicArt } from "@/components/GreenGraphicArt";
+import { GoldGraphicArt } from "@/components/GoldGraphicArt";
+import { PurpleGraphicArt } from "@/components/PurpleGraphicArt";
+import { GreenNeonGraphicArt } from "@/components/GreenNeonGraphicArt";
 import { PurpleDotsArt } from "@/components/PurpleDotsArt";
 import { GrayCanvasFooter } from "@/components/GrayCanvasFooter";
 import styles from "./HomeBody.module.css";
@@ -15,6 +17,7 @@ const caption =
 
 export function HomeBody() {
   return (
+    <ArticleLightboxProvider>
     <div className={styles.root} data-home-canvas>
       <BulletinHoverLightboxCard
         className={styles.makerWeek}
@@ -44,7 +47,7 @@ export function HomeBody() {
         caption={caption}
       />
 
-      <GreenDotsArt className={styles.greenArt} />
+      <GreenGraphicArt className={styles.greenArt} />
 
       <BulletinHoverLightboxCard
         className={styles.configCard}
@@ -82,24 +85,67 @@ export function HomeBody() {
         caption={caption}
       />
 
-      <BulletinImageCard
+      <BulletinHoverLightboxCard
         className={styles.offsiteCard}
         label="Team offsite"
         accent="orange"
-        lightbox
+        stageClassName={styles.offsiteStage}
         icon={{
           src: "/images/team-offsite-icon.svg",
           width: 10,
           height: 10,
         }}
-        figureClassName={styles.offsiteFigure}
-        image={{
-          src: "/images/team-offsite.png",
-          alt: "Team working together outdoors",
-          width: 221,
-          height: 315,
-          className: styles.offsitePhoto,
-        }}
+        viewportClassName={styles.offsiteFigure}
+        slides={[
+          {
+            src: "/images/team-offsite.png",
+            alt: "Team working together outdoors",
+            width: 221,
+            height: 315,
+          },
+          {
+            src: "/images/team-offsite-r0001761.jpg",
+            alt: "Team gathered outside during the offsite",
+            width: 4096,
+            height: 2731,
+          },
+          {
+            src: "/images/team-offsite-r0001627.jpg",
+            alt: "Team portrait at the offsite",
+            width: 2731,
+            height: 4096,
+          },
+          {
+            src: "/images/team-offsite-14.png",
+            alt: "Offsite moment with the team outdoors",
+            width: 1512,
+            height: 2016,
+          },
+          {
+            src: "/images/team-offsite-09.png",
+            alt: "Team collaborating during the offsite",
+            width: 1512,
+            height: 2016,
+          },
+          {
+            src: "/images/team-offsite-13.png",
+            alt: "Team activity at the offsite",
+            width: 1512,
+            height: 2016,
+          },
+          {
+            src: "/images/team-offsite-15.png",
+            alt: "Team offsite candid portrait",
+            width: 2731,
+            height: 4096,
+          },
+          {
+            src: "/images/team-offsite-16.png",
+            alt: "Wide shot of the team at the offsite",
+            width: 4096,
+            height: 2731,
+          },
+        ]}
         caption={
           <>
             {caption} {caption}
@@ -116,13 +162,16 @@ export function HomeBody() {
           <span className={styles.sectionLabelText}>Behind the scenes</span>
         </div>
         <h1 className={styles.displayTitleHeading}>
-          <a className={styles.displayTitle} data-section-link href="#">
+          <ArticleLink
+            articleId="behind-double-click"
+            className={styles.displayTitle}
+          >
             <RandomNailText
               text="Behind the double click rate"
               animate={false}
               inline
             />
-          </a>
+          </ArticleLink>
         </h1>
         <p className={styles.sectionByline}>By Billy Sweeney</p>
       </section>
@@ -159,7 +208,7 @@ export function HomeBody() {
         caption={caption}
       />
 
-      <HatColumnDotsArt className={styles.hatColumnDots} />
+      <GoldGraphicArt className={styles.hatColumnDots} />
 
       <section className={styles.walkthroughSection} data-section-block>
         <div className={styles.sectionLabel} data-image-category>
@@ -170,13 +219,16 @@ export function HomeBody() {
           <span className={styles.sectionLabelText}>Walkthrough</span>
         </div>
         <h2 className={styles.displayTitleHeading}>
-          <a className={styles.displayTitle} data-section-link href="#">
+          <ArticleLink
+            articleId="config-walkthrough"
+            className={styles.displayTitle}
+          >
             <RandomNailText
               text="How Config gets designed start to finish"
               animate={false}
               inline
             />
-          </a>
+          </ArticleLink>
         </h2>
         <p className={styles.sectionByline}>By Maria Chimishkyan</p>
       </section>
@@ -228,7 +280,7 @@ export function HomeBody() {
         caption={caption}
       />
 
-      <Row5TeamDotsArt className={styles.row5TeamDots} />
+      <PurpleGraphicArt className={styles.row5TeamDots} />
 
       <BulletinImageCard
         className={styles.config25Sidewalk}
@@ -254,13 +306,13 @@ export function HomeBody() {
           <span className={styles.sectionLabelText}>Behind the scenes</span>
         </div>
         <h2 className={styles.displayTitleHeading}>
-          <a className={styles.displayTitle} data-section-link href="#">
+          <ArticleLink articleId="plugins-shaders" className={styles.displayTitle}>
             <RandomNailText
               text="Creating plugins and shaders"
               animate={false}
               inline
             />
-          </a>
+          </ArticleLink>
         </h2>
         <p className={styles.sectionByline}>By Rogie King</p>
       </section>
@@ -280,7 +332,7 @@ export function HomeBody() {
         caption={caption}
       />
 
-      <Row8GreenDotsArt className={styles.row8GreenDots} />
+      <GreenNeonGraphicArt className={styles.row8GreenDots} />
 
       <BulletinImageCard
         className={styles.config25TeamGroup}
@@ -306,13 +358,16 @@ export function HomeBody() {
           <span className={styles.sectionLabelText}>Deep dive</span>
         </div>
         <h2 className={styles.displayTitleHeading}>
-          <a className={styles.displayTitle} data-section-link href="#">
+          <ArticleLink
+            articleId="typography-deep-dive"
+            className={styles.displayTitle}
+          >
             <RandomNailText
               text="The curious case of typography in Figma"
               animate={false}
               inline
             />
-          </a>
+          </ArticleLink>
         </h2>
         <p className={styles.sectionByline}>By Rasmus Anderson</p>
       </section>
@@ -325,5 +380,6 @@ export function HomeBody() {
 
       <GrayCanvasFooter />
     </div>
+    </ArticleLightboxProvider>
   );
 }

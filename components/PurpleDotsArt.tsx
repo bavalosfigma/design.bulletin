@@ -1,22 +1,25 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { withBasePath } from "@/lib/withBasePath";
 
 type PurpleDotsArtProps = {
   className?: string;
 };
 
-/** Inline SVG so jitter animation can paint past the viewBox (no img clipping). */
+/** Row 3 graphic — looping WebM (replaces purple-dots.svg). */
 export function PurpleDotsArt({ className }: PurpleDotsArtProps) {
-  const markup = readFileSync(
-    join(process.cwd(), "public/images/purple-dots.svg"),
-    "utf8",
-  );
-
   return (
-    <div
+    <video
       className={className}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
       aria-hidden
-      dangerouslySetInnerHTML={{ __html: markup }}
-    />
+    >
+      <source
+        src={withBasePath("/videos/pinkgraphic.webm")}
+        type="video/webm"
+      />
+    </video>
   );
 }

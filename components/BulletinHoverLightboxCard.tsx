@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   BulletinImageHeader,
   type BulletinAccentColor,
@@ -13,19 +13,47 @@ import { withBasePath } from "@/lib/withBasePath";
 import cardStyles from "./BulletinImageCard.module.css";
 import styles from "./BulletinHoverLightboxCard.module.css";
 
+type LeadingIcon = {
+  src: string;
+  width: number;
+  height: number;
+  alt?: string;
+};
+
 type BulletinHoverLightboxCardProps = {
   className?: string;
   label: string;
   accent: BulletinAccentColor;
   yearItalic?: boolean;
+  icon?: LeadingIcon;
+  layout?: "crop" | "natural";
+  viewportClassName?: string;
   stageClassName?: string;
+  hoverSlide?: "second" | "random";
   slides: BulletinSlide[];
   caption: React.ReactNode;
   uploadedBy?: string;
 };
 
-function SlideMedia({ slide, priority }: { slide: BulletinSlide; priority?: boolean }) {
-  const mediaClass = [styles.slideMedia, slide.imageClassName]
+function pickRandomHoverIndex(slideCount: number): number {
+  if (slideCount < 2) return 0;
+  return 1 + Math.floor(Math.random() * (slideCount - 1));
+}
+
+const CARD_IMAGE_SIZES = "(max-width: 900px) 50vw, 18vw";
+
+function SlideMedia({
+  slide,
+  priority,
+  className,
+  onImageLoad,
+}: {
+  slide: BulletinSlide;
+  priority?: boolean;
+  className?: string;
+  onImageLoad?: () => void;
+}) {
+  const mediaClass = [styles.slideMedia, className, slide.imageClassName]
     .filter(Boolean)
     .join(" ");
 
@@ -54,11 +82,18 @@ function SlideMedia({ slide, priority }: { slide: BulletinSlide; priority?: bool
       alt={slide.alt}
       width={slide.width}
       height={slide.height}
+      sizes={CARD_IMAGE_SIZES}
       className={mediaClass}
       draggable={false}
       priority={priority}
+      onLoad={onImageLoad}
     />
   );
+}
+
+function warmImageDecode(onLoadEvent: React.SyntheticEvent<HTMLImageElement>) {
+  const img = onLoadEvent.currentTarget;
+  void img.decode().catch(() => undefined);
 }
 
 export function BulletinHoverLightboxCard({
@@ -66,53 +101,87 @@ export function BulletinHoverLightboxCard({
   label,
   accent,
   yearItalic,
+  icon,
+  layout = "crop",
+  viewportClassName,
   stageClassName,
+  hoverSlide = "second",
   slides,
   caption,
   uploadedBy,
 }: BulletinHoverLightboxCardProps) {
-  const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
+  const [lightboxInitialIndex, setLightboxInitialIndex] = useState(0);
 
   const slideCount = slides.length;
-  const current = slides[index]!;
+  const hoverSlideIndex = useMemo(() => {
+    if (slideCount < 2) return 0;
+    if (hoverSlide === "random") return pickRandomHoverIndex(slideCount);
+    return 1;
+  }, [hoverSlide, slideCount]);
 
-  const advanceOnHover = useCallback(() => {
-    if (slideCount < 2) return;
-    setIndex((i) => (i + 1) % slideCount);
-  }, [slideCount]);
+  const openLightbox = (event: React.MouseEvent<HTMLElement>) => {
+    const hoveredFrame =
+      slideCount > 1 && event.currentTarget.matches(":hover");
+    setLightboxInitialIndex(hoveredFrame ? hoverSlideIndex : 0);
+    setOpen(true);
+  };
 
-  const onKeyDown = (event: React.KeyboardEvent) => {
+  const onKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
+      setLightboxInitialIndex(0);
       setOpen(true);
     }
   };
 
   return (
     <article
-      className={[styles.card, className].filter(Boolean).join(" ")}
+      className={[
+        styles.card,
+        layout === "natural" ? styles.cardNatural : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       data-bulletin-image-card
     >
       <BulletinImageHeader
         label={label}
         accent={accent}
         yearItalic={yearItalic}
+        icon={icon}
       />
       <figure
-        className={styles.viewport}
+        className={[styles.viewport, viewportClassName].filter(Boolean).join(" ")}
         data-image-frame
         role="button"
         tabIndex={0}
-        aria-label={`${label}, image ${index + 1} of ${slideCount}. Hover for next, click to enlarge.`}
+        aria-label={
+          slideCount > 1
+            ? `${label}. Hover for alternate photo, click to view all ${slideCount} images.`
+            : `${label}. Click to enlarge.`
+        }
         aria-haspopup="dialog"
         aria-expanded={open}
-        onMouseEnter={advanceOnHover}
-        onClick={() => setOpen(true)}
+        onClick={openLightbox}
         onKeyDown={onKeyDown}
       >
         <div className={[styles.stage, stageClassName].filter(Boolean).join(" ")}>
-          <SlideMedia key={current.src} slide={current} priority={index === 0} />
+          <SlideMedia
+            slide={slides[0]!}
+            priority
+            className={styles.slideBase}
+            onImageLoad={warmImageDecode}
+          />
+          {slideCount > 1 ? (
+            <SlideMedia
+              slide={slides[hoverSlideIndex]!}
+              priority
+              className={styles.slideHover}
+              onImageLoad={warmImageDecode}
+            />
+          ) : null}
         </div>
       </figure>
       <p className={[cardStyles.caption, styles.caption].join(" ")}>{caption}</p>
@@ -120,7 +189,8 @@ export function BulletinHoverLightboxCard({
       <MediaLightbox
         open={open}
         onClose={() => setOpen(false)}
-        slide={current}
+        slides={slides}
+        initialIndex={lightboxInitialIndex}
         label={label}
       />
     </article>

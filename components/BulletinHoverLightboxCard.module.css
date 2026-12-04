@@ -46,6 +46,18 @@
   object-fit: cover;
 }
 
+.slideBase {
+  z-index: 1;
+}
+
+.slideHover {
+  z-index: 0;
+}
+
+.viewport:hover .slideBase {
+  visibility: hidden;
+}
+
 .caption {
   font-family: var(--font-mono);
   font-size: var(--font-size-mono);
@@ -58,4 +70,14 @@
 
 .card > .viewport + * {
   margin-top: 8px;
+}
+
+.cardNatural .stage {
+  aspect-ratio: auto;
+}
+
+.cardNatural .slideMedia {
+  position: relative;
+  inset: unset;
+  height: auto;
 }

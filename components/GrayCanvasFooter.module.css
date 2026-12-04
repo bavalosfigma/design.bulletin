@@ -1,4 +1,18 @@
+.gridStage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.gridStage > * {
+  pointer-events: auto;
+}
+
 .footGrid {
+  height: 600px;
   background-color: var(--light-gray);
   background-image:
     linear-gradient(
@@ -26,54 +40,72 @@
   cursor: auto;
 }
 
-.modeCarousel {
+.modeControls {
   position: absolute;
-  top: var(--gutter);
-  left: 50%;
+  bottom: var(--margin);
+  left: var(--margin);
   z-index: 3;
-  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.modeControls:focus {
+  outline: none;
+}
+
+.modeControls:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+.modeLabel {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   height: 40px;
   padding: 0 10px;
-  border: 0;
-  background: var(--light-gray);
+  background: #fff;
+  color: #000;
+  white-space: nowrap;
   font-family: var(--font-primary);
   font-size: 20px;
   font-weight: 400;
   font-variation-settings: "wdth" 100;
   line-height: 0.9;
   letter-spacing: -0.4px;
+}
+
+.modeLabelPrefix {
+  opacity: 0.5;
+}
+
+.modeArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 400;
+  font-variation-settings: "wdth" 100;
+  line-height: 1;
   color: #000;
   cursor: pointer;
-  white-space: nowrap;
 }
 
-.modeCarousel:hover,
-.modeCarousel:focus-visible {
+.modeArrow:hover,
+.modeArrow:focus-visible {
   background: var(--bulletin-yellow);
+  color: #000;
 }
 
-.modeCarousel:focus-visible {
+.modeArrow:focus-visible {
   outline: 2px solid #000;
   outline-offset: 2px;
-}
-
-.modeCounter {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-mono);
-  line-height: 1.1;
-}
-
-.modeCarouselButterfly {
-  background: rgb(255 255 255 / 0.88);
-  color: #294b50;
-}
-
-.modeCarouselButterfly:hover,
-.modeCarouselButterfly:focus-visible {
-  background: rgb(255 255 255 / 1);
-  color: #000;
 }

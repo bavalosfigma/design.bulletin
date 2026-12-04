@@ -25,7 +25,7 @@ export function SiteHeader() {
         </h1>
 
         <div className={styles.blurbColumn}>
-          <p className={styles.description}>
+          <p className={styles.description} data-site-description>
             Lorem ipsum dolor sit amet consectetur. Ullamcorper mi pretium leo id
             sit. Lorem ipsum dolor sit amet consectetur. Ullamcorper mi pretium
             leo id sit.
@@ -36,13 +36,16 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <nav className={styles.nav} aria-label="Primary">
+        <nav className={styles.nav} aria-label="Primary" data-site-nav>
           {navItems.map((item) => (
             <Link key={item.href} href={item.href} className={styles.link}>
               {item.label}
             </Link>
           ))}
-          <Link href="/apply" className={styles.cta}>
+          <Link
+            href="https://www.figma.com/careers/#job-openings"
+            className={styles.cta}
+          >
             Apply
           </Link>
         </nav>

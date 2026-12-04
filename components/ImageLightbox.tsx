@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { LightboxShell } from "@/components/LightboxShell";
 import { withBasePath } from "@/lib/withBasePath";
 import styles from "./ImageLightbox.module.css";
 
@@ -23,64 +23,35 @@ export function ImageLightbox({
   image,
   label,
 }: ImageLightboxProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (open) {
-      if (!dialog.open) dialog.showModal();
-      closeRef.current?.focus();
-    } else if (dialog.open) {
-      dialog.close();
-    }
-  }, [open]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    const onCancel = (event: Event) => {
-      event.preventDefault();
-      onClose();
-    };
-
-    dialog.addEventListener("cancel", onCancel);
-    return () => dialog.removeEventListener("cancel", onCancel);
-  }, [onClose]);
-
   return (
-    <dialog
-      ref={dialogRef}
-      className={styles.lightbox}
-      aria-label={`${label} — enlarged`}
+    <LightboxShell
+      open={open}
       onClose={onClose}
-      onClick={(event) => {
-        if (event.target === dialogRef.current) onClose();
-      }}
+      ariaLabel={`${label} — enlarged`}
     >
-      <div className={styles.panel}>
-        <figure className={styles.figure}>
-          <Image
-            src={withBasePath(image.src)}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            className={styles.image}
-            sizes="(max-width: 720px) 92vw, 720px"
-          />
-        </figure>
-        <button
-          ref={closeRef}
-          type="button"
-          className={styles.close}
-          onClick={onClose}
-        >
-          Close
-        </button>
+      <div className={styles.page}>
+        <div className={styles.mediaColumn}>
+          <div className={styles.mediaStage}>
+            <div className={styles.carousel}>
+              <figure className={styles.figure}>
+                <Image
+                  src={withBasePath(image.src)}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  className={styles.image}
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+        <p className={styles.description}>
+          Lorem ipsum dolor sit amet consectetur. Ullamcorper mi pretium leo id
+          sit amet consectetur elit. Sed do eiusmod tempor incididunt ut labore
+          et dolore magna aliqua.
+        </p>
       </div>
-    </dialog>
+    </LightboxShell>
   );
 }

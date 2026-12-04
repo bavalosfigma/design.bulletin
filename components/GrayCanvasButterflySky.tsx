@@ -6,9 +6,16 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { createCloudSky } from "@/lib/butterfly/createCloudSky";
+import {
+  createGlassApplyButton,
+  type GlassApplyButton,
+} from "@/lib/butterfly/createGlassApplyButton";
 import { BUTTERFLY_SPECIES } from "@/lib/butterfly/species";
 import { withBasePath } from "@/lib/withBasePath";
 import styles from "./GrayCanvasButterflySky.module.css";
+
+/** Target wing span in scene units after GLB normalization (default demo used 3.2). */
+const BUTTERFLY_MODEL_SPAN = 4.2;
 
 type ButterflyRuntime = {
   group: THREE.Group;
@@ -35,6 +42,7 @@ export function GrayCanvasButterflySky() {
   const skyRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const targetsRef = useRef<HTMLDivElement>(null);
+  const applyLinkRef = useRef<HTMLAnchorElement>(null);
   const noticeRef = useRef<HTMLDivElement>(null);
   const [fallback, setFallback] = useState<string | null>(null);
 
@@ -114,6 +122,11 @@ export function GrayCanvasButterflySky() {
       let visible = true;
       let last = performance.now();
       const butterflies: ButterflyRuntime[] = [];
+      const applyHit = applyLinkRef.current;
+      let glassApply: GlassApplyButton | undefined;
+      if (applyHit) {
+        glassApply = createGlassApplyButton(scene, camera, applyHit);
+      }
 
       const resize = () => {
         width = sky.clientWidth;
@@ -122,6 +135,7 @@ export function GrayCanvasButterflySky() {
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         renderer!.setSize(width, height);
+        glassApply?.resize(width, height);
         render(0);
       };
 
@@ -166,7 +180,8 @@ export function GrayCanvasButterflySky() {
           return {
             gltf,
             center: bounds.getCenter(new THREE.Vector3()),
-            normalization: 3.2 / Math.max(size.x, size.z),
+            normalization:
+              BUTTERFLY_MODEL_SPAN / Math.max(size.x, size.z),
           };
         }),
       );
@@ -322,6 +337,8 @@ export function GrayCanvasButterflySky() {
         time += dt;
         cloudTime += dt;
         cloudSky.render(cloudTime, width, height);
+        glassApply?.update(dt);
+
         for (const b of butterflies) {
           const small = width < 700;
           const i = b.index;
@@ -425,7 +442,10 @@ export function GrayCanvasButterflySky() {
       render(0);
       raf = requestAnimationFrame(animate);
 
-      lifetimeTimers.push(() => cancelAnimationFrame(raf));
+      lifetimeTimers.push(() => {
+        cancelAnimationFrame(raf);
+        glassApply?.dispose();
+      });
     };
 
     start().catch((error) => {
@@ -452,6 +472,14 @@ export function GrayCanvasButterflySky() {
         className={styles.targets}
         aria-label="Butterflies"
       />
+      <a
+        ref={applyLinkRef}
+        href="https://www.figma.com/careers/#job-openings"
+        className={styles.applyLink}
+        aria-label="Apply now"
+      >
+        <span className={styles.srOnly}>Apply now</span>
+      </a>
       <div
         ref={noticeRef}
         className={styles.srOnly}

@@ -1,5 +1,5 @@
 :root {
-  --margin: 12px;
+  --margin: 16px;
   --gutter: 12px;
   --header-height: 400px;
   --font-primary: "Figma Sans VF", system-ui, sans-serif;
@@ -28,6 +28,7 @@
   --bulletin-graph-cell: 30px;
   --bulletin-graph-line: 1px;
   --bulletin-graph-ink: #cecece;
+  --lightbox-overlay: rgb(255 255 255 / 0.95);
 }
 
 *,
@@ -57,6 +58,11 @@ body {
   font-variation-settings: "wdth" 100;
 }
 
+body[data-lightbox-open] [data-site-nav],
+body[data-lightbox-open] [data-site-description] {
+  display: none;
+}
+
 .grid-overlay {
   position: fixed;
   inset: var(--margin);
@@ -73,6 +79,14 @@ body {
 html[data-grid-visible="true"] .grid-overlay {
   visibility: visible;
   opacity: 1;
+}
+
+/* Dev-only: hide Agentation + Next dev indicator until **A** toggles them on. */
+html[data-design-dev-tools="hidden"] nextjs-portal,
+html[data-design-dev-tools="hidden"] [data-nextjs-dev] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 /* Focus dimming — toggled via Bulletin menu (imageHoverDim). */
@@ -102,7 +116,7 @@ html[data-bulletin-focus-dim="true"]
 .canvas {
   container-type: inline-size;
   container-name: bulletin;
-  min-height: 100%;
+  min-height: 0;
   padding: var(--margin);
   display: grid;
   grid-template-columns: repeat(12, 1fr);

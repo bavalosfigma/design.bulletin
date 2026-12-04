@@ -10,6 +10,7 @@ export const bulletinAccentColors = {
   ice: "var(--bulletin-ice)",
   neonGreen: "var(--neon-green)",
   gold: "#b98e01",
+  hotRed: "var(--hot-red)",
 } as const;
 
 export type BulletinAccentColor = keyof typeof bulletinAccentColors;

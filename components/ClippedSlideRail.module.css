@@ -1,0 +1,57 @@
+.clip {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+}
+
+.pane {
+  height: 100%;
+  min-height: 0;
+}
+
+.trackDual {
+  width: 200%;
+}
+
+.trackDual .pane {
+  width: 50%;
+  flex-shrink: 0;
+}
+
+.trackNext {
+  transform: translate3d(0, 0, 0);
+}
+
+.trackNext.trackRun {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.trackPrev {
+  transform: translate3d(-50%, 0, 0);
+}
+
+.trackPrev.trackRun {
+  transform: translate3d(0, 0, 0);
+}
+
+.trackRun {
+  transition: transform 0.48s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trackRun {
+    transition: none;
+  }
+}

@@ -1,19 +1,24 @@
 import Image from "next/image";
+import Link from "next/link";
 import { withBasePath } from "@/lib/withBasePath";
 import styles from "./GrayCanvasMark.module.css";
 
-/** Center mark on the gray grid footer (Figma node 876:48037). */
+/** Apply CTA centered on the gray grid footer (Figma node 882:48599). */
 export function GrayCanvasMark() {
   return (
-    <div className={styles.mark} aria-hidden>
+    <Link
+      href="https://www.figma.com/careers/#job-openings"
+      className={styles.applyLink}
+    >
       <Image
-        src={withBasePath("/images/figma-design-department.svg")}
-        alt=""
-        width={1314}
-        height={455}
+        src={withBasePath("/images/apply-now-button.svg")}
+        alt="Apply now"
+        width={883}
+        height={247}
         className={styles.art}
-        sizes="(max-width: 72rem) 94vw, 72rem"
+        sizes="600px"
+        priority
       />
-    </div>
+    </Link>
   );
 }

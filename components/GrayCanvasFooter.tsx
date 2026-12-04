@@ -7,22 +7,34 @@ import styles from "./GrayCanvasFooter.module.css";
 import sectionStyles from "./HomeBody.module.css";
 
 const MODES = [
-  { id: "grid" as const, label: "Gray grid" },
-  { id: "butterfly" as const, label: "Butterflies" },
-];
+  { id: "grid" as const, author: "Kat" },
+  { id: "butterfly" as const, author: "Maria" },
+] as const;
+
+function footerCredit(author: string) {
+  return `Footer by ${author}`;
+}
 
 export function GrayCanvasFooter() {
   const [index, setIndex] = useState(0);
   const mode = MODES[index]!;
+  const creditLabel = footerCredit(mode.author);
 
-  const advance = useCallback(() => {
+  const goNext = useCallback(() => {
     setIndex((i) => (i + 1) % MODES.length);
   }, []);
 
-  const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Enter" || event.key === " ") {
+  const goPrev = useCallback(() => {
+    setIndex((i) => (i - 1 + MODES.length) % MODES.length);
+  }, []);
+
+  const onSectionKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === "ArrowRight") {
       event.preventDefault();
-      advance();
+      goNext();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goPrev();
     }
   };
 
@@ -32,23 +44,43 @@ export function GrayCanvasFooter() {
         mode.id === "grid" ? styles.footGrid : styles.footButterfly
       }`}
       {...(mode.id === "grid" ? { "data-gray-dot-canvas": true } : {})}
-      aria-label={mode.label}
+      aria-label={creditLabel}
     >
-      <button
-        type="button"
-        className={`${styles.modeCarousel} ${
-          mode.id === "butterfly" ? styles.modeCarouselButterfly : ""
-        }`}
-        onClick={advance}
-        onKeyDown={onKeyDown}
-        aria-label={`Canvas mode: ${mode.label}. Click for next.`}
+      <div
+        className={styles.modeControls}
+        role="group"
+        tabIndex={0}
+        aria-label={creditLabel}
+        onKeyDown={onSectionKeyDown}
       >
-        {mode.label}
-        <span className={styles.modeCounter} aria-hidden>
-          {index + 1} of {MODES.length}
-        </span>
-      </button>
-      {mode.id === "grid" ? <GrayCanvasMark /> : <GrayCanvasButterflySky />}
+        <button
+          type="button"
+          className={styles.modeArrow}
+          onClick={goPrev}
+          aria-label="Previous canvas"
+        >
+          ←
+        </button>
+        <div className={styles.modeLabel} aria-live="polite">
+          <span className={styles.modeLabelPrefix}>Footer by</span>
+          <span>{mode.author}</span>
+        </div>
+        <button
+          type="button"
+          className={styles.modeArrow}
+          onClick={goNext}
+          aria-label="Next canvas"
+        >
+          →
+        </button>
+      </div>
+      {mode.id === "grid" ? (
+        <div className={styles.gridStage}>
+          <GrayCanvasMark />
+        </div>
+      ) : (
+        <GrayCanvasButterflySky />
+      )}
     </section>
   );
 }
