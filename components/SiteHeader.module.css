@@ -32,46 +32,42 @@
 }
 
 .brandTitle {
-  grid-column: 1 / span 6;
-  grid-row: 1;
+  grid-column: 1 / -1;
+  grid-row: 1 / 3;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
+  position: relative;
   margin: 0;
-  align-self: start;
-  justify-self: start;
-  transform: translate(-10px, -24px);
-  font-family: var(--font-primary);
-  font-size: clamp(3.5rem, 12vw, 11rem);
-  font-weight: 400;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  text-align: left;
-  color: #000;
-  font-variation-settings: "wdth" 100;
-  pointer-events: auto;
+  align-self: stretch;
+  justify-self: stretch;
+  min-height: 0;
+  pointer-events: none;
 }
 
-.brandTitle .brandLine {
-  display: block;
-  align-self: flex-start;
-  width: max-content;
-  max-width: none;
+.brandTitleSrOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+  border: 0;
 }
 
 .blurbColumn {
-  grid-column: 1 / span 4;
+  grid-column: 1 / -1;
   grid-row: 2;
   z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: center;
   align-self: end;
-  justify-self: stretch;
-  width: 100%;
+  justify-self: center;
+  margin-bottom: 120px;
+  width: min(36rem, 66.666%);
   min-width: 0;
+  text-align: center;
   pointer-events: auto;
 }
 
@@ -165,8 +161,8 @@
 
 @media (max-width: 900px) {
   .brandTitle {
-    grid-column: 1 / span 8;
-    font-size: clamp(2.5rem, 14vw, 4.5rem);
+    grid-column: 1 / -1;
+    grid-row: 1 / 3;
   }
 
   .nav {

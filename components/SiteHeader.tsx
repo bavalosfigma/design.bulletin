@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { RandomNailText } from "@/components/RandomNailText";
+import { DraggableBrandLogo } from "@/components/DraggableBrandLogo";
 import { HeaderGridOverlay } from "@/components/HeaderGridOverlay";
 import styles from "./SiteHeader.module.css";
 
@@ -18,18 +18,8 @@ export function SiteHeader() {
       <HeaderGridOverlay />
       <div className={styles.headerGrid}>
         <h1 className={styles.brandTitle}>
-          <RandomNailText
-            text="Figma"
-            className={styles.brandLine}
-            animate
-            swapPace="fast"
-          />
-          <RandomNailText
-            text="Design Dept."
-            className={styles.brandLine}
-            animate
-            swapPace="fast"
-          />
+          <span className={styles.brandTitleSrOnly}>Figma Design Dept</span>
+          <DraggableBrandLogo />
         </h1>
 
         <div className={styles.blurbColumn}>
