@@ -23,7 +23,7 @@ const swapPaceTiming: Record<
   { delayMin: number; delayMax: number; kickoffMax: number; toggle: boolean }
 > = {
   default: { delayMin: 1400, delayMax: 4750, kickoffMax: 2250, toggle: false },
-  fast: { delayMin: 720, delayMax: 2080, kickoffMax: 1400, toggle: true },
+  fast: { delayMin: 1440, delayMax: 4160, kickoffMax: 2800, toggle: true },
 };
 
 type LetterFont = "primary" | "nail";
