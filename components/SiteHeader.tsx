@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { OrangeDotsArt } from "@/components/OrangeDotsArt";
 import { RandomNailText } from "@/components/RandomNailText";
+import { HeaderGridOverlay } from "@/components/HeaderGridOverlay";
 import styles from "./SiteHeader.module.css";
 
 type NavItem = { href: string; label: string };
@@ -14,26 +14,33 @@ const navItems: NavItem[] = [
 
 export function SiteHeader() {
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-site-header>
+      <HeaderGridOverlay />
       <div className={styles.headerGrid}>
         <h1 className={styles.brandTitle}>
-          <span className={styles.brandFirstLine}>
-            <OrangeDotsArt className={styles.brandMark} />
-            <RandomNailText text="Figma" />
-          </span>
-          <RandomNailText text="Design Dept" className={styles.brandSubline} />
+          <RandomNailText
+            text="Figma"
+            className={styles.brandLine}
+            animate
+            swapPace="fast"
+          />
+          <RandomNailText
+            text="Design Dept."
+            className={styles.brandLine}
+            animate
+            swapPace="fast"
+          />
         </h1>
 
         <div className={styles.blurbColumn}>
           <p className={styles.description} data-site-description>
             Lorem ipsum dolor sit amet consectetur. Ullamcorper mi pretium leo id
             sit. Lorem ipsum dolor sit amet consectetur. Ullamcorper mi pretium
-            leo id sit.
+            leo id sit.{" "}
+            <Link href="/about" className={styles.learnMore}>
+              Learn more
+            </Link>
           </p>
-          <div className={styles.recentMeta}>
-            <p className={styles.recentMetaLine}>Recently added</p>
-            <p className={styles.recentMetaUpdated}>Updated Dec 12, 2026</p>
-          </div>
         </div>
 
         <nav className={styles.nav} aria-label="Primary" data-site-nav>

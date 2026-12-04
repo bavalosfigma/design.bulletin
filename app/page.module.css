@@ -1,7 +1,8 @@
 .surface {
   position: relative;
   z-index: 1;
-  background: transparent;
+  margin-top: var(--header-height);
+  background: #fff;
   align-content: start;
   padding-bottom: 0;
   overflow: visible;

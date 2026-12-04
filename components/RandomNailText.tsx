@@ -1,17 +1,29 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import styles from "./RandomNailText.module.css";
+
+type SwapPace = "default" | "fast";
 
 type RandomNailTextProps = {
   text: string;
   className?: string;
   /** Periodic letter swaps (header). Off = fixed random mix per letter. */
   animate?: boolean;
+  /** How often animated letters swap fonts. */
+  swapPace?: SwapPace;
   /** Flow inside links and wrapping headlines. */
   inline?: boolean;
   /** Hover to swap a letter’s font. Off for static ransom mixes (e.g. article titles). */
   interactive?: boolean;
+};
+
+const swapPaceTiming: Record<
+  SwapPace,
+  { delayMin: number; delayMax: number; kickoffMax: number; toggle: boolean }
+> = {
+  default: { delayMin: 1400, delayMax: 4750, kickoffMax: 2250, toggle: false },
+  fast: { delayMin: 1440, delayMax: 4160, kickoffMax: 2800, toggle: true },
 };
 
 type LetterFont = "primary" | "nail";
@@ -43,14 +55,17 @@ function NailLetter({
   char,
   letterKey,
   animate,
+  swapPace,
   interactive,
 }: {
   char: string;
   letterKey: string;
   animate: boolean;
+  swapPace: SwapPace;
   interactive: boolean;
 }) {
   const [variant, setVariant] = useState<LetterFont>("primary");
+  const hoverPausedRef = useRef(false);
 
   useEffect(() => {
     if (char === " ") {
@@ -62,21 +77,31 @@ function NailLetter({
       return;
     }
 
+    const timing = swapPaceTiming[swapPace];
     setVariant(randomVariant());
 
     let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
     const schedule = () => {
-      const delay = randomBetween(1400, 4750);
+      const delay = randomBetween(timing.delayMin, timing.delayMax);
       timeoutId = setTimeout(() => {
-        if (Math.random() > 0.45) {
+        if (hoverPausedRef.current) {
+          schedule();
+          return;
+        }
+        if (timing.toggle) {
+          setVariant((current) => toggleVariant(current));
+        } else if (Math.random() > 0.45) {
           setVariant(randomVariant());
         }
         schedule();
       }, delay);
     };
 
-    const kickoff = setTimeout(schedule, randomBetween(0, 2250));
+    const kickoff = setTimeout(
+      schedule,
+      randomBetween(0, timing.kickoffMax),
+    );
 
     return () => {
       clearTimeout(kickoff);
@@ -84,18 +109,37 @@ function NailLetter({
         clearTimeout(timeoutId);
       }
     };
-  }, [animate, char, letterKey]);
+  }, [animate, char, letterKey, swapPace]);
 
   if (char === " ") {
     return <span className={styles.space}> </span>;
   }
 
+  const letterClass = [
+    styles.letter,
+    interactive ? styles.letterInteractive : "",
+    variantClass[variant],
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <span
-      className={[styles.letter, variantClass[variant]].join(" ")}
+      className={letterClass}
       onMouseEnter={
         interactive
-          ? () => setVariant((current) => toggleVariant(current))
+          ? () => {
+              hoverPausedRef.current = true;
+              setVariant((current) => toggleVariant(current));
+            }
+          : undefined
+      }
+      onMouseLeave={
+        interactive
+          ? () => {
+              hoverPausedRef.current = false;
+              setVariant((current) => toggleVariant(current));
+            }
           : undefined
       }
     >
@@ -108,6 +152,7 @@ export function RandomNailText({
   text,
   className,
   animate: animateProp,
+  swapPace = "default",
   inline = false,
   interactive = true,
 }: RandomNailTextProps) {
@@ -141,6 +186,7 @@ export function RandomNailText({
           char={char}
           letterKey={`${id}-${index}-${char}`}
           animate={letterAnimate}
+          swapPace={swapPace}
           interactive={interactive}
         />
       ))}
