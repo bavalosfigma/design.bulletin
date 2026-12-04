@@ -1,13 +1,26 @@
 .root {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 60;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding: 16px var(--margin) calc(20px + env(safe-area-inset-bottom, 0px));
   pointer-events: none;
+}
+
+.rootFixed {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 80;
+  padding: 16px var(--margin) calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.rootInline {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 3.2em;
+  align-items: flex-start;
+  padding: calc(var(--gutter) * 2) 0;
+  box-sizing: border-box;
 }
 
 .intro {
@@ -44,30 +57,32 @@
 .word {
   display: inline-block;
   padding: 0.12em 0.35em;
-  font-family: var(--font-mono);
-  font-size: clamp(11px, 1.1vw, 14px);
+  font-family: var(--font-primary);
+  font-variation-settings: "wdth" 100;
+  font-size: 20px;
   line-height: 1.25;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.4px;
   color: #000;
   text-transform: lowercase;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   transform: translateY(110%);
   opacity: 0;
-  background: var(--bulletin-yellow);
+  background: var(--neon-green);
   animation: karaoke-word-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .lineWord {
   display: inline-block;
   padding: 0.12em 0.35em;
-  font-family: var(--font-mono);
-  font-size: clamp(11px, 1.1vw, 14px);
+  font-family: var(--font-primary);
+  font-variation-settings: "wdth" 100;
+  font-size: 20px;
   line-height: 1.25;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.4px;
   color: #000;
   text-transform: lowercase;
-  background: var(--bulletin-yellow);
+  background: var(--neon-green);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }

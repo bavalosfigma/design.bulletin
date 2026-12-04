@@ -21,8 +21,10 @@
   text-align: center;
   visibility: hidden;
   pointer-events: none;
+  width: 100%;
+  max-width: 100%;
   font-family: var(--font-primary);
-  font-size: clamp(3.5rem, 12vw, 11rem);
+  font-size: var(--header-logo-font-size);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.03em;
@@ -43,7 +45,7 @@
   justify-content: center;
   box-sizing: border-box;
   border: 1px solid transparent;
-  font-size: clamp(3.5rem, 12vw, 11rem);
+  font-size: inherit;
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.03em;
@@ -64,7 +66,7 @@
   padding: 0;
   box-sizing: border-box;
   border: 1px solid rgb(0 0 0 / 0.12);
-  font-size: clamp(3.5rem, 12vw, 11rem);
+  font-size: var(--header-logo-font-size);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: -0.03em;

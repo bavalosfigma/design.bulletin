@@ -9,7 +9,11 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import styles from "./CreditsKaraoke.module.css";
 
-export function CreditsKaraoke() {
+type CreditsKaraokeProps = {
+  layout?: "fixed" | "inline";
+};
+
+export function CreditsKaraoke({ layout = "fixed" }: CreditsKaraokeProps) {
   const { marqueeOpen, getCreditsAudio } = useAlumniMarquee();
   const lines = useMemo(() => buildGraduationKaraokeLines(), []);
   const [timeMs, setTimeMs] = useState(0);
@@ -48,7 +52,15 @@ export function CreditsKaraoke() {
   }
 
   return (
-    <div className={styles.root} aria-hidden>
+    <div
+      className={[
+        styles.root,
+        layout === "inline" ? styles.rootInline : styles.rootFixed,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      aria-hidden
+    >
       {showIntro ? (
         <p className={styles.intro}>
           <span className={`${styles.word} ${styles.introLabel}`}>

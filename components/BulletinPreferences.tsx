@@ -13,8 +13,14 @@ import {
   defaultGraphicState,
   type GraphicToggleId,
 } from "@/lib/bulletinGraphicToggles";
+import {
+  BULLETIN_MENU_SECTIONS,
+  defaultSectionState,
+  type SectionToggleId,
+} from "@/lib/bulletinMenuSections";
 
 const GRAPHICS_STORAGE_KEY = "bulletin-graphics-v1";
+const SECTIONS_STORAGE_KEY = "bulletin-sections-v1";
 const LEGACY_GALLERY_DOT_KEY = "bulletin-gallery-dot-trail";
 
 type BulletinPreferencesContextValue = {
@@ -26,6 +32,10 @@ type BulletinPreferencesContextValue = {
   isGraphicOn: (id: GraphicToggleId) => boolean;
   setGraphic: (id: GraphicToggleId, enabled: boolean) => void;
   toggleGraphic: (id: GraphicToggleId) => void;
+  sections: Record<SectionToggleId, boolean>;
+  isSectionOn: (id: SectionToggleId) => boolean;
+  setSection: (id: SectionToggleId, enabled: boolean) => void;
+  toggleSection: (id: SectionToggleId) => void;
 };
 
 const BulletinPreferencesContext =
@@ -67,6 +77,32 @@ function persistGraphics(state: Record<GraphicToggleId, boolean>) {
   }
 }
 
+function loadSections(): Record<SectionToggleId, boolean> {
+  const state = defaultSectionState();
+  try {
+    const raw = window.localStorage.getItem(SECTIONS_STORAGE_KEY);
+    if (!raw) return state;
+    const parsed = JSON.parse(raw) as Partial<Record<SectionToggleId, boolean>>;
+    for (const section of BULLETIN_MENU_SECTIONS) {
+      const value = parsed[section.id];
+      if (typeof value === "boolean") {
+        state[section.id] = value;
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  return state;
+}
+
+function persistSections(state: Record<SectionToggleId, boolean>) {
+  try {
+    window.localStorage.setItem(SECTIONS_STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    /* ignore */
+  }
+}
+
 export function BulletinPreferencesProvider({
   children,
 }: {
@@ -75,10 +111,13 @@ export function BulletinPreferencesProvider({
   const [menuOpen, setMenuOpen] = useState(false);
   const [graphics, setGraphics] =
     useState<Record<GraphicToggleId, boolean>>(defaultGraphicState);
+  const [sections, setSections] =
+    useState<Record<SectionToggleId, boolean>>(defaultSectionState);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     setGraphics(loadGraphics());
+    setSections(loadSections());
     setHydrated(true);
   }, []);
 
@@ -118,6 +157,32 @@ export function BulletinPreferencesProvider({
     [graphics, hydrated],
   );
 
+  const setSection = useCallback((id: SectionToggleId, enabled: boolean) => {
+    setSections((prev) => {
+      const next = { ...prev, [id]: enabled };
+      persistSections(next);
+      return next;
+    });
+  }, []);
+
+  const toggleSection = useCallback((id: SectionToggleId) => {
+    setSections((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      persistSections(next);
+      return next;
+    });
+  }, []);
+
+  const isSectionOn = useCallback(
+    (id: SectionToggleId) => {
+      if (!hydrated) {
+        return defaultSectionState()[id];
+      }
+      return sections[id];
+    },
+    [sections, hydrated],
+  );
+
   const toggleMenu = useCallback(() => {
     setMenuOpen((open) => !open);
   }, []);
@@ -132,6 +197,10 @@ export function BulletinPreferencesProvider({
       isGraphicOn,
       setGraphic,
       toggleGraphic,
+      sections: hydrated ? sections : defaultSectionState(),
+      isSectionOn,
+      setSection,
+      toggleSection,
     }),
     [
       menuOpen,
@@ -141,6 +210,10 @@ export function BulletinPreferencesProvider({
       isGraphicOn,
       setGraphic,
       toggleGraphic,
+      sections,
+      isSectionOn,
+      setSection,
+      toggleSection,
     ],
   );
 

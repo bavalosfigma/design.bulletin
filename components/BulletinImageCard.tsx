@@ -21,7 +21,8 @@ type BulletinImageCardProps = {
   accent: BulletinAccentColor;
   yearItalic?: boolean;
   icon?: LeadingIcon;
-  image: {
+  patternFill?: boolean;
+  image?: {
     src: string;
     alt: string;
     width: number;
@@ -31,6 +32,8 @@ type BulletinImageCardProps = {
   figureClassName?: string;
   caption: React.ReactNode;
   uploadedBy?: string;
+  /** Overrides default frame aspect (e.g. `3 / 4`, `16 / 9`). */
+  mediaAspectRatio?: string;
   action?: { href: string; label: string };
   lightbox?: boolean;
 };
@@ -41,22 +44,33 @@ export function BulletinImageCard({
   accent,
   yearItalic,
   icon,
+  patternFill = false,
   image,
   figureClassName,
   caption,
   uploadedBy,
+  mediaAspectRatio,
   action,
   lightbox,
 }: BulletinImageCardProps) {
-  const imageNode = (
-    <Image
-      src={withBasePath(image.src)}
-      alt={image.alt}
-      width={image.width}
-      height={image.height}
-      className={image.className}
-    />
-  );
+  const imageNode =
+    image && !patternFill ? (
+      <Image
+        src={withBasePath(image.src)}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        className={image.className}
+      />
+    ) : null;
+
+  const frameClassName = [
+    styles.imageFrame,
+    patternFill ? styles.patternFillFrame : "",
+    figureClassName,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <article
@@ -69,7 +83,7 @@ export function BulletinImageCard({
         yearItalic={yearItalic}
         icon={icon}
       />
-      {lightbox ? (
+      {lightbox && image && !patternFill ? (
         <BulletinLightboxFigure
           label={label}
           figureClassName={figureClassName}
@@ -79,16 +93,19 @@ export function BulletinImageCard({
         </BulletinLightboxFigure>
       ) : (
         <figure
-          className={[styles.imageFrame, figureClassName]
-            .filter(Boolean)
-            .join(" ")}
+          className={frameClassName}
           data-image-frame
+          style={
+            mediaAspectRatio
+              ? { aspectRatio: mediaAspectRatio }
+              : undefined
+          }
         >
           {imageNode}
         </figure>
       )}
       <p className={styles.caption}>{caption}</p>
-      <BulletinUploadCredit seed={image.src} name={uploadedBy} />
+      <BulletinUploadCredit seed={image?.src ?? label} name={uploadedBy} />
       {action ? (
         <a className={styles.cardAction} href={action.href}>
           {action.label}

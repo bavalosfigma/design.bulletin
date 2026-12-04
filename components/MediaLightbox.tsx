@@ -41,8 +41,7 @@ function LightboxSlide({ slide }: { slide: BulletinSlide }) {
     <Image
       src={withBasePath(slide.src)}
       alt={slide.alt}
-      width={slide.width}
-      height={slide.height}
+      fill
       className={styles.image}
       sizes="(max-width: 900px) 100vw, 50vw"
     />
@@ -106,6 +105,7 @@ export function MediaLightbox({
       onClose={onClose}
       ariaLabel={carouselLabel}
       onKeyDown={onDialogKeyDown}
+      clipViewport
     >
       <div className={styles.page}>
         <div className={styles.mediaColumn}>

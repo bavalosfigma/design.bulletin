@@ -17,7 +17,7 @@
   z-index: 160;
   left: 50%;
   top: 50%;
-  width: min(400px, calc(100% - 32px));
+  width: min(600px, calc(100% - 32px));
   height: auto;
   aspect-ratio: 400 / 124;
   transform: translate(-50%, -50%);

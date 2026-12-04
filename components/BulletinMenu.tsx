@@ -3,8 +3,16 @@
 import { useEffect } from "react";
 import { useBulletinPreferences } from "@/components/BulletinPreferences";
 import { BULLETIN_GRAPHIC_TOGGLES } from "@/lib/bulletinGraphicToggles";
+import { BULLETIN_MENU_SECTIONS } from "@/lib/bulletinMenuSections";
 import { isEditableTarget } from "@/lib/keyboard";
 import styles from "./BulletinMenu.module.css";
+
+function scrollToSection(sectionId: string) {
+  document.getElementById(sectionId)?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+}
 
 export function BulletinMenu() {
   const {
@@ -13,6 +21,8 @@ export function BulletinMenu() {
     setMenuOpen,
     isGraphicOn,
     toggleGraphic,
+    isSectionOn,
+    toggleSection,
   } = useBulletinPreferences();
 
   useEffect(() => {
@@ -47,6 +57,36 @@ export function BulletinMenu() {
       aria-label="Bulletin menu"
       aria-modal="false"
     >
+      <p className={styles.title}>Sections</p>
+      <ul className={styles.list}>
+        {BULLETIN_MENU_SECTIONS.map((section) => {
+          const on = isSectionOn(section.id);
+          return (
+            <li key={section.id}>
+              <button
+                type="button"
+                className={styles.toggle}
+                aria-pressed={on}
+                onClick={() => {
+                  const next = !on;
+                  toggleSection(section.id);
+                  if (next) {
+                    window.requestAnimationFrame(() => {
+                      scrollToSection(section.sectionId);
+                    });
+                  }
+                }}
+              >
+                <span className={styles.toggleText}>
+                  <span className={styles.toggleLabel}>{section.label}</span>
+                  <span className={styles.toggleDesc}>{section.description}</span>
+                </span>
+                <span className={styles.state}>{on ? "On" : "Off"}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
       <p className={styles.title}>Graphic ideas</p>
       <p className={styles.hint}>Press M to close</p>
       <ul className={styles.list}>

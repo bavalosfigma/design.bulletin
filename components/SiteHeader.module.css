@@ -16,7 +16,7 @@
 }
 
 .headerGrid {
-  position: relative;
+  position: static;
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -32,6 +32,8 @@
 }
 
 .brandTitle {
+  container-type: inline-size;
+  container-name: header-brand;
   grid-column: 1 / -1;
   grid-row: 1 / 3;
   z-index: 1;
@@ -41,6 +43,11 @@
   justify-self: stretch;
   min-height: 0;
   pointer-events: none;
+  --header-logo-font-size: clamp(
+    calc(3.5rem * var(--header-logo-scale)),
+    calc(12cqw * var(--header-logo-scale)),
+    calc(11rem * var(--header-logo-scale))
+  );
 }
 
 .brandTitleSrOnly {
@@ -56,19 +63,18 @@
 }
 
 .blurbColumn {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
   z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
-  align-self: end;
-  justify-self: center;
-  margin-bottom: 120px;
-  width: min(36rem, 66.666%);
+  width: min(36rem, calc(100% - 2 * var(--margin)));
   min-width: 0;
   text-align: center;
   pointer-events: auto;
+  transform: translateX(-50%);
 }
 
 .description {
@@ -96,6 +102,7 @@
 }
 
 .nav {
+  position: relative;
   grid-column: 7 / -1;
   grid-row: 1;
   z-index: 2;
@@ -125,6 +132,9 @@
   text-decoration: none;
   color: #000;
   background: #fff;
+  border: 0;
+  cursor: pointer;
+  appearance: none;
 }
 
 .cta {
@@ -170,7 +180,4 @@
     justify-self: end;
   }
 
-  .blurbColumn {
-    grid-column: 1 / -1;
-  }
 }

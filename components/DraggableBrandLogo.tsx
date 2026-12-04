@@ -102,6 +102,7 @@ export function DraggableBrandLogo() {
     }
 
     let cancelled = false;
+    let resizeRaf = 0;
 
     const measureLayout = () => {
       const measureRoot = measureRef.current;
@@ -133,7 +134,15 @@ export function DraggableBrandLogo() {
       homeByIdRef.current = Object.fromEntries(
         measured.map((letter) => [letter.id, { x: letter.x, y: letter.y }]),
       );
+      setEasingHomeIds(new Set());
       setLetters(measured);
+    };
+
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(resizeRaf);
+      resizeRaf = requestAnimationFrame(() => {
+        measureLayout();
+      });
     };
 
     const run = async () => {
@@ -152,8 +161,28 @@ export function DraggableBrandLogo() {
 
     void run();
 
+    const container = containerRef.current;
+    const measureRoot = measureRef.current;
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => scheduleMeasure())
+        : null;
+    if (container) {
+      resizeObserver?.observe(container);
+    }
+    if (measureRoot) {
+      resizeObserver?.observe(measureRoot);
+    }
+
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.visualViewport?.addEventListener("resize", scheduleMeasure);
+
     return () => {
       cancelled = true;
+      cancelAnimationFrame(resizeRaf);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", scheduleMeasure);
+      window.visualViewport?.removeEventListener("resize", scheduleMeasure);
     };
   }, [letterMeta]);
 

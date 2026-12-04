@@ -20,28 +20,44 @@ export function createGlassApplyButton(
   const geometry = new THREE.CapsuleGeometry(0.7, 3.7, 12, 64);
   geometry.rotateZ(Math.PI / 2);
   const glass = new THREE.MeshPhysicalMaterial({
-    color: "#e4f6ff",
+    color: "#f4f8fb",
     metalness: 0,
-    roughness: 0.075,
-    transmission: 1,
-    thickness: 1.1,
+    roughness: 0.16,
+    transmission: 0.94,
+    thickness: 1.25,
     ior: 1.46,
-    attenuationColor: new THREE.Color("#b9e4f4"),
-    attenuationDistance: 3,
+    attenuationColor: new THREE.Color("#f3f7fa"),
+    attenuationDistance: 1.7,
     clearcoat: 1,
-    clearcoatRoughness: 0.045,
-    envMapIntensity: 1.8,
+    clearcoatRoughness: 0.14,
+    envMapIntensity: 1.45,
     specularIntensity: 1,
   });
   const shell = new THREE.Mesh(geometry, glass);
   rotor.add(shell);
 
+  const frostMaterial = new THREE.MeshPhysicalMaterial({
+    color: "#ffffff",
+    metalness: 0,
+    roughness: 0.48,
+    transmission: 0.82,
+    thickness: 0.35,
+    ior: 1.4,
+    transparent: true,
+    opacity: 0.16,
+    depthWrite: false,
+    envMapIntensity: 0.45,
+  });
+  const frost = new THREE.Mesh(geometry, frostMaterial);
+  frost.scale.setScalar(1.006);
+  rotor.add(frost);
+
   const rim = new THREE.Mesh(
     geometry,
     new THREE.MeshBasicMaterial({
-      color: "#e0f5ff",
+      color: "#ffffff",
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.34,
       side: THREE.BackSide,
       depthWrite: false,
       toneMapped: false,
@@ -176,6 +192,7 @@ export function createGlassApplyButton(
     scene.remove(rotor);
     geometry.dispose();
     glass.dispose();
+    frostMaterial.dispose();
     rim.material.dispose();
     labelGeometry.dispose();
     labelMaterial.dispose();
@@ -188,6 +205,7 @@ export function createGlassApplyButton(
       }
       if (
         mesh.material !== glass &&
+        mesh.material !== frostMaterial &&
         mesh.material !== rim.material &&
         mesh.material !== labelMaterial
       ) {
@@ -201,7 +219,7 @@ export function createGlassApplyButton(
 
   return {
     resize(viewWidth, viewHeight) {
-      const desiredWidth = Math.min(400, viewWidth - 32);
+      const desiredWidth = Math.min(600, viewWidth - 32);
       const vertices = geometry.attributes.position;
       const point = new THREE.Vector3();
       let low = 0;
@@ -230,7 +248,7 @@ export function createGlassApplyButton(
       else angle += (settle - angle) * (1 - Math.exp(-dt * 7));
       lift += ((active ? 1 : 0) - lift) * (1 - Math.exp(-dt * 7));
       rotor.rotation.x = angle;
-      glass.envMapIntensity = 1.8 + lift * 0.5;
+      glass.envMapIntensity = 1.45 + lift * 0.4;
     },
     dispose,
   };

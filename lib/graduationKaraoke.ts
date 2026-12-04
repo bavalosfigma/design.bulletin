@@ -1,7 +1,7 @@
 /**
- * Line-synced lyrics (Vitamin C — Graduation). LRC timestamps aligned to 30s intro.
+ * Line-synced lyrics (Vitamin C — Graduation). LRC timestamps aligned to 12s intro.
  */
-export const GRADUATION_INSTRUMENTAL_INTRO_MS = 30_000;
+export const GRADUATION_INSTRUMENTAL_INTRO_MS = 12_000;
 export const GRADUATION_LYRICS_OFFSET_MS =
   GRADUATION_INSTRUMENTAL_INTRO_MS - 24_220;
 

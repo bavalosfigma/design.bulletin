@@ -15,6 +15,17 @@ export const bulletinAccentColors = {
 
 export type BulletinAccentColor = keyof typeof bulletinAccentColors;
 
+const bulletinAccentColorKeys = Object.keys(
+  bulletinAccentColors,
+) as BulletinAccentColor[];
+
+export function randomBulletinAccentColor(
+  rng: () => number = Math.random,
+): BulletinAccentColor {
+  const index = Math.floor(rng() * bulletinAccentColorKeys.length);
+  return bulletinAccentColorKeys[index] ?? "hotRed";
+}
+
 type LeadingIcon = {
   src: string;
   width: number;

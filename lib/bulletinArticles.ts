@@ -119,6 +119,155 @@ export const bulletinArticles: Record<string, BulletinArticle> = {
       fig("square", "Fig. 4 — Output frame placeholder"),
     ],
   },
+  "live-design-scroll": {
+    id: "live-design-scroll",
+    category: "Essay",
+    categoryColor: "var(--hot-red)",
+    title: "Designing for the long scroll",
+    byline: "By Design Bulletin",
+    lede:
+      "Feed layouts ask readers to commit before they understand the story—placeholder copy on rhythm, pacing, and the moment a band earns another swipe.",
+    blocks: [
+      p(
+        "Lorem ipsum dolor sit amet consectetur. Ullamcorper mi pretium leo id sit amet consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua—the scroll is a contract: each band promises the next one will be worth the descent.",
+      ),
+      fig("tall", "Fig. 1 — Vertical rhythm study"),
+      p(
+        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum—density and breathing room are the same design problem in editorial and product.",
+      ),
+      fig("wide"),
+      p(
+        "Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh, ut fermentum massa justo sit amet risus. Aenean lacinia bibendum nulla sed consectetur.",
+      ),
+    ],
+  },
+  "live-design-grid": {
+    id: "live-design-grid",
+    category: "Deep dive",
+    categoryColor: "var(--periwinkle)",
+    title: "When the grid breaks on purpose",
+    byline: "By Design Bulletin",
+    lede:
+      "Twelve columns are a fiction until something needs to shout—a live-feed placeholder on span, overlap, and controlled misalignment.",
+    blocks: [
+      p(
+        "Curabitur blandit tempus porttitor. Maecenas faucibus mollis interdum. Nullam id dolor id nibh ultricies vehicula ut id elit—breaking the grid only works when everyone agrees which rule you are breaking and why.",
+      ),
+      fig("wide", "Fig. 1 — Column span diagram"),
+      p(
+        "Aenean eu leo quam. Pellentesque ornare sem lacinia quam venenatis vestibulum. Donec sed odio dui. Sed posuere consectetur est at lobortis—the best feed moments look accidental and are anything but.",
+      ),
+      fig("square", "Fig. 2 — Band overlap"),
+    ],
+  },
+  "live-design-critique": {
+    id: "live-design-critique",
+    category: "Practice",
+    categoryColor: "var(--orange)",
+    title: "Critique as a craft",
+    byline: "By Design Bulletin",
+    lede:
+      "Good feedback names the audience, the constraint, and the trade—not taste alone. Placeholder essay for the live feed.",
+    blocks: [
+      p(
+        "Morbi leo risus, porta ac consectetur ac, vestibulum at eros. Etiam porta sem malesuada magna mollis euismod. Duis mollis, est non commodo luctus—a critique that ends at 'I don't like it' leaves the work exactly where it started.",
+      ),
+      fig("tall", "Fig. 1 — Review notes placeholder"),
+      p(
+        "Praesent commodo cursus magna, vel scelerisque nisl consectetur et. Cum sociis natoque penatibus et magnis dis parturient montes—the craft is in the question you ask before you redraw the frame.",
+      ),
+    ],
+  },
+  "live-design-tokens": {
+    id: "live-design-tokens",
+    category: "Systems",
+    categoryColor: "var(--neon-green)",
+    title: "Tokens before pixels",
+    byline: "By Design Bulletin",
+    lede:
+      "Color, type, and spacing names travel farther than any one screen—dummy paragraphs on naming, defaults, and the politics of 'close enough.'",
+    blocks: [
+      p(
+        "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur—tokens are vocabulary for a team that will ship while you are on vacation.",
+      ),
+      fig("square", "Fig. 1 — Token sheet placeholder"),
+      fig("wide"),
+      p(
+        "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti. Pixels argue; tokens negotiate.",
+      ),
+    ],
+  },
+  "live-design-motion": {
+    id: "live-design-motion",
+    category: "Motion",
+    categoryColor: "var(--hot-red)",
+    title: "Making motion feel inevitable",
+    byline: "By Design Bulletin",
+    lede:
+      "Easing curves and duration are editorial choices in disguise—placeholder copy for the live-feed motion band.",
+    blocks: [
+      p(
+        "Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum—incoming content should feel like it was always about to land there.",
+      ),
+      fig("wide", "Fig. 1 — Choreography sketch"),
+      p(
+        "Vestibulum id ligula porta felis euismod semper. Fusce dapibus, tellus ac cursus commodo—motion that apologizes for itself is motion you can cut.",
+      ),
+      fig("tall"),
+    ],
+  },
+  "live-design-empty-states": {
+    id: "live-design-empty-states",
+    category: "Patterns",
+    categoryColor: "var(--periwinkle)",
+    title: "Empty states that welcome you in",
+    byline: "By Design Bulletin",
+    lede:
+      "The first screen without data is still a designed moment—live-feed filler on tone, affordance, and honest next steps.",
+    blocks: [
+      p(
+        "Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. An empty state is not a dead end; it is the tutorial you refuse to ship as a modal.",
+      ),
+      fig("square", "Fig. 1 — Zero-data frame"),
+      p(
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Welcome beats warn; invite beats instruct.",
+      ),
+    ],
+  },
+  "live-design-hallway": {
+    id: "live-design-hallway",
+    category: "Essay",
+    categoryColor: "var(--orange)",
+    title: "The hallway test for UI",
+    byline: "By Design Bulletin",
+    lede:
+      "If you cannot explain the flow while walking, the layout is not ready—placeholder walkthrough for generated feed articles.",
+    blocks: [
+      p(
+        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium. The hallway test strips away tooltips and asks whether the hierarchy still reads at arm's length.",
+      ),
+      fig("tall", "Fig. 1 — Flow thumbnail"),
+      fig("wide", "Fig. 2 — Annotated screen"),
+    ],
+  },
+  "live-design-brand": {
+    id: "live-design-brand",
+    category: "Identity",
+    categoryColor: "var(--hot-red)",
+    title: "Brand without the hero image",
+    byline: "By Design Bulletin",
+    lede:
+      "Recognition lives in spacing, type, and corner radius—not only in photography. Dummy essay for the live article queue.",
+    blocks: [
+      p(
+        "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit. Brand on a bulletin board is the sum of small repeats: dot, label, nail type, band height.",
+      ),
+      fig("wide"),
+      p(
+        "Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit—consistency is a design deliverable.",
+      ),
+    ],
+  },
   "typography-deep-dive": {
     id: "typography-deep-dive",
     category: "Deep dive",
@@ -148,6 +297,23 @@ export const bulletinArticles: Record<string, BulletinArticle> = {
     ],
   },
 };
+
+/** Rotated when demo keys `5`–`6` inject a new article band into the feed. */
+export const LIVE_GENERATED_ARTICLE_IDS = [
+  "live-design-scroll",
+  "live-design-grid",
+  "live-design-critique",
+  "live-design-tokens",
+  "live-design-motion",
+  "live-design-empty-states",
+  "live-design-hallway",
+  "live-design-brand",
+] as const;
+
+export function getLiveGeneratedArticleId(sequence: number): string {
+  const index = Math.max(0, sequence - 1) % LIVE_GENERATED_ARTICLE_IDS.length;
+  return LIVE_GENERATED_ARTICLE_IDS[index]!;
+}
 
 export function getBulletinArticle(id: string): BulletinArticle | undefined {
   return bulletinArticles[id];

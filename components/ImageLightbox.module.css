@@ -17,6 +17,10 @@
   color: #000;
 }
 
+.lightbox[data-overlay="white"] {
+  background: #fff;
+}
+
 .lightboxScroll,
 .lightboxPage,
 .page {
@@ -30,6 +34,17 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
+}
+
+.lightboxScrollClip {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+.lightboxScrollClip > .page {
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
 }
 
 .lightboxPage {
@@ -110,7 +125,11 @@
   flex: 1;
   min-height: 0;
   width: 100%;
+  max-width: 100%;
   overflow: hidden;
+  overflow: clip;
+  clip-path: inset(0);
+  contain: paint;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -133,6 +152,10 @@
   flex: 1;
   min-height: 0;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  overflow: clip;
+  contain: paint;
   display: flex;
   flex-direction: column;
 }
@@ -141,14 +164,19 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  overflow: clip;
+  clip-path: inset(0);
+  contain: paint;
   width: 100%;
+  max-width: 100%;
   height: 100%;
 }
 
 .slidePane {
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
+  align-items: stretch;
+  justify-content: stretch;
+  width: 100%;
   height: 100%;
   min-height: 0;
 }
@@ -164,22 +192,20 @@
 }
 
 .figure {
+  position: relative;
   margin: 0;
   line-height: 0;
-  max-width: 100%;
+  width: 100%;
   height: 100%;
   min-height: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
 }
 
 .image {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 100%;
+  position: absolute;
+  inset: 0;
   display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: top left;
 }
