@@ -20,6 +20,7 @@ type AlumniMarqueeContextValue = {
   marqueeOpen: boolean;
   onMarqueeToggle: () => void;
   onMarqueeClose: () => void;
+  getCreditsAudio: () => HTMLAudioElement;
 };
 
 const AlumniMarqueeContext = createContext<AlumniMarqueeContextValue | null>(
@@ -84,8 +85,8 @@ export function AlumniMarqueeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ marqueeOpen, onMarqueeToggle, onMarqueeClose }),
-    [marqueeOpen, onMarqueeToggle, onMarqueeClose],
+    () => ({ marqueeOpen, onMarqueeToggle, onMarqueeClose, getCreditsAudio }),
+    [marqueeOpen, onMarqueeToggle, onMarqueeClose, getCreditsAudio],
   );
 
   return (

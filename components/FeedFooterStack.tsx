@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { AlumniMarqueeBand } from "@/components/AlumniMarqueeBand";
 import { useAlumniMarquee } from "@/components/AlumniMarqueeContext";
+import { CreditsKaraoke } from "@/components/CreditsKaraoke";
 import homeStyles from "./HomeBody.module.css";
 
 export function FeedFooterStack({ children }: { children: ReactNode }) {
@@ -19,6 +20,7 @@ export function FeedFooterStack({ children }: { children: ReactNode }) {
           <AlumniMarqueeBand />
         </div>
       ) : null}
+      <CreditsKaraoke />
       {children}
     </div>
   );
