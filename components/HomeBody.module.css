@@ -406,44 +406,60 @@
 }
 
 .feedFigmaFilesSection {
+  position: relative;
+  z-index: 0;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: 0;
   align-self: start;
-  width: calc(100% + 2 * var(--margin));
-  margin-inline: calc(-1 * var(--margin));
-  margin-bottom: calc(-1 * var(--gutter) * 2);
-  overflow: hidden;
+  overflow: visible;
   box-sizing: border-box;
+  padding-top: var(--margin);
+  padding-bottom: calc(var(--margin) * 7.5);
+  margin-bottom: calc(-1 * var(--gutter) * 2);
+}
+
+.feedFigmaFilesSection::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(-1 * var(--margin));
+  right: calc(-1 * var(--margin));
   background: var(--bulletin-mint);
 }
 
 .figmaFilesBand {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: var(--gutter);
-  align-items: start;
-  width: 100%;
-  padding: 120px;
-  box-sizing: border-box;
+  display: contents;
 }
 
 .figmaFilesHeading {
-  grid-column: 3 / 11;
-  margin: 0 0 calc(var(--gutter) * 2);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-mono);
+  grid-column: 1 / -1;
+  margin: 0 0 120px;
+  min-width: 0;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-brand);
   font-weight: 400;
-  line-height: 1.45;
+  font-variation-settings: "wdth" 100;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   color: #000;
+  text-align: left;
 }
 
 .figmaFilesFigure {
-  grid-column: 3 / 11;
+  grid-column: 3 / span 8;
+  display: grid;
+  grid-template-columns: subgrid;
+  row-gap: calc(var(--gutter) * 2);
   margin: 0;
   min-width: 0;
-  container-type: inline-size;
-  container-name: figma-files-figure;
 }
 
 .figmaFilesImage {
+  grid-column: 1 / -1;
   display: block;
   width: 100%;
   height: auto;
@@ -451,11 +467,9 @@
 }
 
 .figmaFilesCaption {
-  margin: calc(var(--gutter) * 2) 0 0;
-  max-width: min(
-    100%,
-    calc((100cqw - 11 * var(--gutter)) / 12 * 2 + var(--gutter))
-  );
+  grid-column: 1 / span 2;
+  margin: 0;
+  min-width: 0;
   font-family: var(--font-mono);
   font-size: var(--font-size-mono);
   font-weight: 400;
@@ -743,13 +757,13 @@
     grid-row: auto;
   }
 
-  .figmaFilesBand {
-    padding: calc(var(--margin) * 2) var(--margin);
+  .figmaFilesFigure,
+  .figmaFilesImage {
+    grid-column: 1 / -1;
   }
 
-  .figmaFilesHeading,
-  .figmaFilesFigure {
-    grid-column: 1 / -1;
+  .figmaFilesCaption {
+    grid-column: 1 / span 2;
   }
 
   .thankYouFlowerCell,

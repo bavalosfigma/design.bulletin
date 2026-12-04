@@ -6,7 +6,7 @@
   width: 100%;
   height: var(--header-height);
   overflow: visible;
-  background: var(--bulletin-ice);
+  background: var(--light-gray);
   pointer-events: none;
 }
 
