@@ -315,6 +315,83 @@ export function getLiveGeneratedArticleId(sequence: number): string {
   return LIVE_GENERATED_ARTICLE_IDS[index]!;
 }
 
+const articleRecords: Record<string, { date: string; tags: string[] }> = {
+  "behind-double-click": {
+    date: "10.24.2025",
+    tags: ["Metrics", "Editorial", "Product", "Funnels", "Research", "Bulletin"],
+  },
+  "config-walkthrough": {
+    date: "09.12.2025",
+    tags: ["Config", "Space", "Install", "Signage", "Material", "Event"],
+  },
+  "plugins-shaders": {
+    date: "08.03.2025",
+    tags: ["Plugins", "Shaders", "Motion", "Tools", "Generative", "Make"],
+  },
+  "live-design-scroll": {
+    date: "07.18.2025",
+    tags: ["Feed", "Rhythm", "Scroll", "Editorial", "Pacing", "Bands"],
+  },
+  "live-design-grid": {
+    date: "06.02.2025",
+    tags: ["Grid", "Columns", "Span", "Layout", "Type", "System"],
+  },
+  "live-design-critique": {
+    date: "05.21.2025",
+    tags: ["Critique", "Practice", "Feedback", "Craft", "Review", "Team"],
+  },
+  "live-design-tokens": {
+    date: "04.09.2025",
+    tags: ["Tokens", "Color", "Spacing", "Type", "Systems", "Defaults"],
+  },
+  "live-design-motion": {
+    date: "03.14.2025",
+    tags: ["Motion", "Easing", "Duration", "Choreography", "UI", "Time"],
+  },
+  "live-design-empty-states": {
+    date: "02.28.2025",
+    tags: ["Patterns", "Empty", "Onboarding", "Tone", "UI", "Copy"],
+  },
+  "live-design-hallway": {
+    date: "01.16.2025",
+    tags: ["Flow", "Hierarchy", "Walkthrough", "UI", "Review", "Clarity"],
+  },
+  "live-design-brand": {
+    date: "12.04.2024",
+    tags: ["Identity", "Type", "Spacing", "Brand", "System", "Repeat"],
+  },
+  "typography-deep-dive": {
+    date: "11.20.2024",
+    tags: ["Type", "Variable", "Scale", "Figma", "Editorial", "Specimen"],
+  },
+};
+
+export type ArticleRecord = BulletinArticle & {
+  number: string;
+  date: string;
+  postedBy: string;
+  tags: string[];
+  image?: Extract<ArticleBlock, { type: "figure" }>;
+};
+
 export function getBulletinArticle(id: string): BulletinArticle | undefined {
   return bulletinArticles[id];
+}
+
+export function getArticleRecord(id: string): ArticleRecord | undefined {
+  const article = bulletinArticles[id];
+  if (!article) return undefined;
+
+  const index = Object.keys(bulletinArticles).indexOf(id);
+  const record = articleRecords[id];
+  const image = article.blocks.find((block) => block.type === "figure");
+
+  return {
+    ...article,
+    number: String(index + 1).padStart(2, "0"),
+    date: record?.date ?? "",
+    postedBy: article.byline.replace(/^By\s+/i, ""),
+    tags: record?.tags ?? [article.category],
+    image: image?.type === "figure" ? image : undefined,
+  };
 }

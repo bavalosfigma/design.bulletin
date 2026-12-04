@@ -5,6 +5,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { BulletinHoverLightboxCard } from "@/components/BulletinHoverLightboxCard";
 import { BulletinImageCard } from "@/components/BulletinImageCard";
 import { FeedArticleBand } from "@/components/FeedArticleBand";
+import { FeedPost } from "@/components/FeedPost";
 import { FeedGridPlaceholder } from "@/components/FeedGridPlaceholder";
 import { FeedWebmGraphicArt } from "@/components/FeedWebmGraphicArt";
 import { GreenGraphicArt } from "@/components/GreenGraphicArt";
@@ -35,6 +36,7 @@ import {
   type HomeFeedItem,
 } from "@/lib/homeFeed";
 import { isInterstitialBlankColumn } from "@/lib/feedInterstitialGraphics";
+import { isFeedEntry, toFeedPost, type FeedPostView } from "@/lib/feedPostView";
 import { packFeedBands } from "@/lib/packFeedBands";
 import { useBulletinPreferences } from "@/components/BulletinPreferences";
 import { useFeedDemoKeys } from "@/components/useFeedDemoKeys";
@@ -183,21 +185,49 @@ export function HomeFeed() {
   const [items, setItems] = useState<HomeFeedItem[]>(() =>
     buildRandomizedEditorialFeed(INITIAL_FEED_ITEMS),
   );
+  const [feedView, setFeedView] = useState<"default" | "list">("default");
+
+  const feedEntries = useMemo(() => {
+    const entries: HomeFeedItem[] = [];
+    for (const item of items) {
+      if (item.kind === "loadMore") {
+        entries.push(item);
+      } else if (isFeedEntry(item)) {
+        entries.push({ ...item, columnSpan: 12 });
+      }
+    }
+    return entries;
+  }, [items]);
+
+  const posts = useMemo(() => {
+    const views: FeedPostView[] = [];
+    for (const item of feedEntries) {
+      const post = toFeedPost(item, 0);
+      if (post) views.push(post);
+    }
+    const total = views.length;
+    return views.map((post, index) => ({
+      ...post,
+      number: String(total - index).padStart(3, "0"),
+    }));
+  }, [feedEntries]);
+
+  const visibleItems = feedView === "list" ? feedEntries : items;
 
   const placements = useMemo(
-    () => packFeedBands(feedItemsForPacking(items)),
-    [items],
+    () => packFeedBands(feedItemsForPacking(visibleItems)),
+    [visibleItems],
   );
 
   const itemIds = useMemo(
     () => [
-      ...items.map((i) => i.id),
+      ...visibleItems.map((i) => i.id),
       ...(figmaFilesOn ? [FOOTER_IDS.figmaFiles] : []),
       FOOTER_IDS.feedStack,
       FOOTER_IDS.marquee,
       FOOTER_IDS.thankYou,
     ],
-    [items, figmaFilesOn],
+    [visibleItems, figmaFilesOn],
   );
 
   const { setRef, captureBeforeUpdate, markEntering } = useFlipOnLayout(itemIds);
@@ -256,7 +286,7 @@ export function HomeFeed() {
   return (
     <>
       <div className={styles.root} data-home-canvas>
-      <div className={styles.feedMetaBand}>
+      <div className={styles.feedMetaBand} data-feed-meta>
         <span className={headerStyles.category} data-image-category>
           <span className={headerStyles.mono}>Recently added</span>
         </span>
@@ -266,15 +296,39 @@ export function HomeFeed() {
           aria-hidden
         />
         <span className={headerStyles.mono}>Updated 10.24.2025</span>
+        <span className={styles.feedViewToggle}>
+          <button
+            type="button"
+            className={
+              feedView === "default" ? styles.feedViewActive : undefined
+            }
+            aria-pressed={feedView === "default"}
+            onClick={() => setFeedView("default")}
+          >
+            Default
+          </button>
+          <button
+            type="button"
+            className={feedView === "list" ? styles.feedViewActive : undefined}
+            aria-pressed={feedView === "list"}
+            onClick={() => setFeedView("list")}
+          >
+            List
+          </button>
+        </span>
       </div>
-      {items.map((item) => {
+      {visibleItems.map((item) => {
         const placement = placements[item.id];
+        const post =
+          feedView === "list"
+            ? posts.find((entry) => entry.id === item.id)
+            : undefined;
         return (
           <div
             key={item.id}
             ref={(el) => setRef(item.id, el)}
             className={
-              item.kind === "article"
+              feedView === "default" && item.kind === "article"
                 ? `${styles.feedItem} ${styles.feedItemArticle}`
                 : styles.feedItem
             }
@@ -290,6 +344,10 @@ export function HomeFeed() {
           >
             {item.kind === "loadMore" ? (
               <div className={styles.loadMoreBand}>{renderFeedItem(item)}</div>
+            ) : feedView === "list" ? (
+              post ? (
+                <FeedPost post={post} />
+              ) : null
             ) : (
               renderFeedItem(item)
             )}
