@@ -2,6 +2,7 @@
   --margin: 16px;
   --gutter: 12px;
   --header-height: 70vh;
+  /* Inset content width matching .canvas / .headerGrid (12 tracks + gutters) */
   --bulletin-grid-width: calc(100vw - 2 * var(--margin));
   --header-logo-scale: 1.4;
   --font-primary: "Figma Sans VF", system-ui, sans-serif;
