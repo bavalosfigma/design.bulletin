@@ -1,7 +1,7 @@
 :root {
   --margin: 16px;
   --gutter: 12px;
-  --header-height: 600px;
+  --header-height: 720px;
   --font-primary: "Figma Sans VF", system-ui, sans-serif;
   --font-mono: "Figma Mono VF", ui-monospace, monospace;
   --font-nail: "ABC Connect Nail", var(--font-primary);

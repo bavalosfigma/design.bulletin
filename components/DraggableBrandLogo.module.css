@@ -1,0 +1,106 @@
+.canvas {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.canvasPending {
+  visibility: hidden;
+}
+
+.canvasReady {
+  visibility: visible;
+}
+
+.measure {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  visibility: hidden;
+  pointer-events: none;
+  font-family: var(--font-primary);
+  font-size: clamp(3.5rem, 12vw, 11rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 100;
+  color: #000;
+}
+
+.measureLine {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+.measureGlyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  font-size: clamp(3.5rem, 12vw, 11rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+.measureSpace {
+  display: inline;
+  white-space: pre;
+  pointer-events: none;
+}
+
+.letter {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  font-size: clamp(3.5rem, 12vw, 11rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #000;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.letter:active {
+  cursor: grabbing;
+}
+
+.letterSelected {
+  border-color: #0d99ff;
+  box-shadow: 0 0 0 1px #0d99ff;
+}
+
+.letterEasingHome {
+  transition:
+    left 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letterEasingHome {
+    transition: none;
+  }
+}
+
+.primary {
+  font-family: var(--font-primary);
+  font-variation-settings: "wdth" 100;
+}
+
+.nail {
+  font-family: var(--font-nail);
+}
